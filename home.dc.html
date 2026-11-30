@@ -1631,16 +1631,5 @@ class Component extends DCLogic {
   }
 }
 </script>
-<div id="cursor-glow" aria-hidden="true" style="position:fixed; left:0; top:0; width:280px; height:280px; margin:-140px 0 0 -140px; border-radius:50%; pointer-events:none; z-index:9999; opacity:0; transition:opacity 400ms ease; background:radial-gradient(closest-side, rgba(190,175,255,0.28), rgba(140,120,255,0.13) 40%, rgba(140,120,255,0.04) 70%, rgba(140,120,255,0) 100%); will-change:transform; transform:translate3d(-999px,-999px,0);"></div>
-<script>
-(() => {
-  const el = document.getElementById('cursor-glow');
-  if (!el || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, raf = 0;
-  const tick = () => { x += (tx - x) * 0.14; y += (ty - y) * 0.14; el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.3) ? requestAnimationFrame(tick) : 0; };
-  addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; tx = e.clientX; ty = e.clientY; el.style.opacity = '1'; if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
-  document.documentElement.addEventListener('mouseleave', () => { el.style.opacity = '0'; });
-})();
-</script>
 </body>
 </html>
