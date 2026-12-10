@@ -27,6 +27,10 @@
     {
       "source": "/davita",
       "destination": "/davita.dc.html"
+    },
+    {
+      "source": "/approver-playbook",
+      "destination": "/approver-playbook.dc.html"
     }
   ],
   "redirects": [
@@ -63,6 +67,11 @@
     {
       "source": "/davita.dc.html",
       "destination": "/davita",
+      "permanent": true
+    },
+    {
+      "source": "/approver-playbook.dc.html",
+      "destination": "/approver-playbook",
       "permanent": true
     }
   ]
