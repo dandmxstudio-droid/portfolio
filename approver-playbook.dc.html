@@ -360,12 +360,12 @@ a:hover{color:inherit}
       <div onClick="{{ stepClip }}" style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px; cursor:pointer;">
         <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">06</span>
         <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">The request carries the context</h3>
-        <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The next day’s request shows the customer’s refunds this month and repeats the new check, so Sam can decide in the message.</p>
+        <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The request shows the customer’s refunds this month and repeats the new check. The first answer counts: if Jordan clicks after Sam, only Jordan sees a note saying it’s already handled.</p>
       </div>
       <div style="flex:1.8 1 480px; min-width:0;">
         <div><div style="border-radius:16px; overflow:hidden;">
           <div style="position:relative; aspect-ratio:16/9;">
-            <video data-clip-src="assets/approver-playbook/ap-clip-6-approval.mp4" poster="assets/approver-playbook/ap-clip-6-approval-poster.jpg" aria-label="A $35 repeat refund arrives in #refund-approvals with 3 refunds this month and a New rule tag. Sam disapproves and store credit is offered." muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" style="position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain;"></video>
+            <video data-clip-src="assets/approver-playbook/ap-clip-6-approval.mp4" poster="assets/approver-playbook/ap-clip-6-approval-poster.jpg" aria-label="A $35 repeat refund arrives in #refund-approvals with 3 refunds this month and a New rule tag. Sam disapproves, store credit is offered, and Jordan’s late click gets a private note that Sam already decided." muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" style="position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain;"></video>
             <button type="button" data-clip-play="1" onClick="{{ playClip }}" aria-label="Play clip: The request carries the context" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:64px; height:64px; display:none; place-items:center; padding:0; border:0; border-radius:999px; background:rgba(17,18,20,0.86); color:#ffffff; cursor:pointer; box-shadow:0 10px 24px -10px rgba(17,18,20,0.5);" style-focus="outline:none;"><svg viewBox="0 0 16 16" aria-hidden="true" style="display:block; width:18px; height:18px; margin-left:2px;"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" style="display:none; width:14px; height:14px;"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"></path></svg></button>
           </div>
         </div></div>
@@ -520,6 +520,11 @@ a:hover{color:inherit}
           <span style="flex:1 1 200px; min-width:0; font-size:17px; font-weight:600; letter-spacing:-0.02em;">Practice cases</span>
           <span style="flex:0 0 150px; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Approver</span>
           <span style="flex:2 1 300px; min-width:0; font-size:15.5px; line-height:1.5; color:#5c5f63; text-wrap:pretty;">Optional and unscored. They never block Got it.</span>
+        </li>
+        <li style="display:flex; flex-wrap:wrap; align-items:baseline; gap:8px clamp(16px, 2vw, 32px); padding:18px 0; border-bottom:1px solid #ececef;">
+          <span style="flex:1 1 200px; min-width:0; font-size:17px; font-weight:600; letter-spacing:-0.02em;">Two approvers, one request</span>
+          <span style="flex:0 0 150px; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Approver</span>
+          <span style="flex:2 1 300px; min-width:0; font-size:15.5px; line-height:1.5; color:#5c5f63; text-wrap:pretty;">The first answer counts. The buttons are replaced with who decided, and anyone who clicks late gets a note only they can see.</span>
         </li>
         <li style="display:flex; flex-wrap:wrap; align-items:baseline; gap:8px clamp(16px, 2vw, 32px); padding:18px 0; ">
           <span style="flex:1 1 200px; min-width:0; font-size:17px; font-weight:600; letter-spacing:-0.02em;">Approvers who haven’t caught up</span>
