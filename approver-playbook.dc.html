@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approver Playbook: Keeping AI Approvers in Sync — Dan Mota</title>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0e85fa14-b8c6-4fe2-bb4b-99a9ba1901cc"></script>
+<meta name="description" content="A StackAI concept: when a builder changes an agent, StackAI drafts an update for the people who approve its decisions and confirms they read it.">
+<link rel="canonical" href="https://www.danmota.com/approver-playbook">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dan Mota">
+<meta property="og:title" content="Approver Playbook: Keeping AI Approvers in Sync — Dan Mota">
+<meta property="og:description" content="A StackAI concept: when a builder changes an agent, StackAI drafts an update for the people who approve its decisions and confirms they read it.">
+<meta property="og:url" content="https://www.danmota.com/approver-playbook">
+<meta property="og:image" content="https://www.danmota.com/assets/approver-playbook/ap-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Approver Playbook: Keeping AI Approvers in Sync — Dan Mota">
+<meta name="twitter:description" content="A StackAI concept: when a builder changes an agent, StackAI drafts an update for the people who approve its decisions and confirms they read it.">
+<meta name="twitter:image" content="https://www.danmota.com/assets/approver-playbook/ap-thumbnail.jpg">
+<script src="./support.js"></script>
+<style id="m-fixes">
+@media (max-width: 560px) {
+  [data-m="heronav"] { max-width: calc(100% - 20px) !important; }
+  [data-m="heronav"] > a { padding: 0 clamp(7px, 2.2vw, 12px) !important; font-size: clamp(12.5px, 3.6vw, 15px) !important; height: 38px !important; }
+  [data-m="eyebrow"] { white-space: nowrap !important; letter-spacing: 0.07em !important; font-size: clamp(9.5px, 2.75vw, 11px) !important; padding: 0 11px 0 9px !important; }
+  [data-m="ctas"] { flex-direction: column !important; align-items: stretch !important; width: 100% !important; max-width: 320px !important; margin-left: auto; margin-right: auto; }
+  [data-m="ctas"] > a, [data-m="ctas"] > button { justify-content: center !important; width: 100% !important; box-sizing: border-box !important; }
+  [data-m="ctas-left"] { flex-direction: column !important; align-items: stretch !important; width: 100% !important; max-width: 340px !important; }
+  [data-m="ctas-left"] > a, [data-m="ctas-left"] > button { justify-content: center !important; width: 100% !important; box-sizing: border-box !important; }
+  [data-m="ctas-wrap"] { align-self: stretch !important; align-items: stretch !important; }
+  [data-m="hstats"] { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; width: 100% !important; max-width: 360px !important; }
+  [data-m="hstats"] > [role="listitem"] { flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 2px !important; padding: 2px 8px !important; }
+  [data-m="hstats"] > [role="listitem"] > span { font-size: 13px !important; line-height: 1.35 !important; text-wrap: balance; }
+  [data-m="hstats"] > [role="listitem"] > strong { font-size: 22px !important; }
+  [data-m="hstats2"] { display: grid !important; grid-template-columns: minmax(0,1fr) 1px minmax(0,1fr) 1px minmax(0,1fr) !important; width: 100% !important; max-width: 380px !important; align-items: stretch !important; }
+  [data-m="hstats2"] > div { padding: 0 6px !important; text-align: center !important; }
+  [data-m="hstats2"] > div > span:first-child { font-size: 36px !important; }
+  [data-m="hstats2"] > div > span:last-child { font-size: 12.5px !important; line-height: 1.35 !important; text-wrap: balance; }
+  [data-m="cmp"] table { min-width: 0 !important; font-size: 13.5px !important; }
+  [data-m="cmp"] th, [data-m="cmp"] td { padding: 11px 10px !important; }
+  [data-m="cmp"] thead th { font-size: 11px !important; }
+  [data-m="cmp"] thead th span span { font-size: 13.5px !important; }
+  [data-m="cmp"] thead th span span + span { font-size: 11.5px !important; line-height: 1.3; }
+  [data-m="cmp"] td > span { flex-direction: column !important; gap: 1px !important; align-items: flex-start !important; }
+  [data-m="scatter"] > div { aspect-ratio: 1.05 !important; }
+  [data-m="scatter"] > div span + span { font-size: 12px !important; }
+  [data-m="parts"] { overflow: visible !important; }
+  [data-m="parts"] > ol { min-width: 0 !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px 16px !important; }
+  [data-m="nowrap"] { white-space: nowrap !important; }
+  footer > div:first-child { justify-content: center !important; }
+  footer nav { width: 100%; justify-content: center !important; column-gap: clamp(14px, 4.6vw, 22px) !important; row-gap: 0 !important; }
+  footer nav > a { min-height: 44px; display: inline-flex !important; align-items: center; font-size: 14.5px !important; }
+}
+</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap">
+<style>
+html,body{margin:0;padding:0;background:#fafaf8;-webkit-font-smoothing:antialiased}
+@keyframes footTick{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes ambDrift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(4vw,-3vh) scale(1.06)}66%{transform:translate(-3vw,4vh) scale(0.95)}}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+</style>
+<link rel="icon" type="image/svg+xml" href="assets/logo/dm-logo-black.svg">
+</helmet>
+<div ref="{{ rootRef }}" style="font-family:Inter, system-ui, sans-serif; color:#111214; background:#fafaf8;">
+
+<div aria-hidden="true" style="position:fixed; top:0; left:0; right:0; height:2px; z-index:40; background:linear-gradient(90deg, oklch(0.66 0.14 295), oklch(0.42 0.14 285)); transform:scaleX(var(--prog, 0)); transform-origin:left; pointer-events:none;"></div>
+
+<div aria-hidden="true" onClick="{{ navClose }}" style="position:fixed; inset:0; z-index:29; background:rgba(10,10,12,0.2); opacity:{{ navO }}; pointer-events:{{ navPe }}; transition:opacity 450ms ease;"></div>
+<header style="position:fixed; top:0; left:0; right:0; z-index:30;">
+  <div aria-hidden="true" style="position:absolute; left:0; right:0; top:0; height:104px; z-index:-1; pointer-events:none;"><div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,calc(0.3 + var(--nd, 0) * 0.6)) 0%, rgba(255,255,255,calc(0.12 + var(--nd, 0) * 0.5)) 55%, rgba(255,255,255,0) 100%); transition:background 300ms ease;"></div><div style="position:absolute; inset:0; backdrop-filter:blur(1px); -webkit-backdrop-filter:blur(1px); -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 55%, transparent 100%); mask-image:linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);"></div><div style="position:absolute; inset:0; backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 42%, transparent 82%); mask-image:linear-gradient(180deg, #000 0%, #000 42%, transparent 82%);"></div><div style="position:absolute; inset:0; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 30%, transparent 66%); mask-image:linear-gradient(180deg, #000 0%, #000 30%, transparent 66%);"></div><div style="position:absolute; inset:0; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 18%, transparent 52%); mask-image:linear-gradient(180deg, #000 0%, #000 18%, transparent 52%);"></div><div style="position:absolute; inset:0; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); -webkit-mask-image:linear-gradient(180deg, #000 0%, transparent 38%); mask-image:linear-gradient(180deg, #000 0%, transparent 38%);"></div></div>
+  <div style="max-width:1440px; height:64px; margin:0 auto; padding:0 clamp(16px, 3vw, 40px); box-sizing:border-box; display:grid; grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); align-items:center; gap:12px;">
+    <a href="/work" onClick="{{ goBack }}" aria-label="Go back" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="justify-self:start; display:inline-flex; align-items:center; gap:10px; height:44px; padding:0 14px 0 4px; margin-left:-4px; border-radius:999px; font-size:14px; font-weight:500; color:#111214;" style-focus="outline:none;"><span aria-hidden="true" style="position:relative; display:grid; place-items:center; width:36px; height:36px; flex:none; border-radius:999px; overflow:hidden; background:rgba(17,18,20,0.06); box-shadow:inset 0 0 0 1px rgba(17,18,20,0.06);"><span style="position:absolute; inset:0; border-radius:999px; background:#111214; transform:scale(var(--h, 0)); transition:transform 450ms cubic-bezier(.2,.7,.2,1);"></span><svg viewBox="0 0 24 24" style="position:relative; width:16px; height:16px; fill:none; stroke:color-mix(in srgb, #ffffff calc(var(--h, 0) * 100%), #111214); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transform:translateX(calc(var(--h, 0) * -2px)); transition:transform 450ms cubic-bezier(.2,.7,.2,1), stroke 300ms ease;"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span><span style="display:block; height:20px; line-height:20px; overflow:hidden;"><span style="display:flex; flex-direction:column; transform:translateY(calc(var(--h, 0) * -20px)); transition:transform 500ms cubic-bezier(.2,.7,.2,1);"><span>Back</span><span aria-hidden="true">Back</span></span></span></a>
+    <div style="grid-column:3; justify-self:end; display:flex; align-items:center; gap:6px;">
+      <a href="mailto:dmotacontact@gmail.com" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:inline-flex; align-items:center; height:40px; padding:0 18px; border-radius:999px; background:#111214; color:#ffffff; font-size:14px; font-weight:500; box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 6px 14px -8px rgba(17,18,20,0.5);" style-hover="color:#ffffff;" style-focus="outline:none;"><span style="display:block; height:20px; line-height:20px; overflow:hidden;"><span style="display:flex; flex-direction:column; transform:translateY(calc(var(--h, 0) * -20px)); transition:transform 500ms cubic-bezier(.2,.7,.2,1);"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span></span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section data-screen-label="Hero" style="position:relative; overflow:hidden; isolation:isolate; background:linear-gradient(180deg, oklch(0.965 0.014 290) 0%, oklch(0.965 0.014 290) 64%, #f1f2f4 100%); padding:clamp(124px, 12vw, 176px) clamp(20px, 4vw, 64px) clamp(36px, 4vw, 60px);">
+  <div aria-hidden="true" style="position:absolute; left:50%; top:clamp(420px, 44vw, 640px); z-index:-1; width:min(1100px, 96vw); height:min(640px, 70vw); transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side, oklch(0.86 0.07 290 / 0.55), oklch(0.88 0.05 255 / 0.3) 60%, transparent 100%); filter:blur(50px); pointer-events:none;"></div>
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(40px, 4.5vw, 64px);">
+    <div style="display:flex; flex-direction:column; align-items:center; gap:clamp(22px, 2.4vw, 30px); text-align:center;">
+      <div data-a="rv" style="display:flex; flex-direction:column; align-items:center; gap:18px;">
+        <span role="img" aria-label="Approver Playbook, a StackAI concept" style="display:inline-flex; align-items:center; gap:10px; color:#1d1d1d;"><span aria-hidden="true" style="display:grid; place-items:center; width:34px; height:34px; border-radius:9px; background:#1d1d1d;"><svg viewBox="0 0 242 245" aria-hidden="true" style="display:block; width:22px; height:22px;"><path fill-rule="evenodd" fill="#ffffff" d="M115.50 0.00 L114.25 1.00 L113.00 1.00 L109.00 3.00 L106.25 5.00 L64.00 30.00 L61.50 31.75 L59.00 34.50 L57.50 39.00 L57.50 97.75 L56.75 99.25 L53.00 102.00 L7.00 129.25 L3.50 132.25 L1.00 136.25 L0.50 138.25 L0.00 138.50 L0.00 201.25 L1.00 202.50 L1.00 203.75 L3.00 207.50 L3.00 208.25 L5.25 211.25 L9.00 214.50 L52.25 240.75 L58.25 243.75 L66.00 243.75 L71.00 241.50 L117.75 213.00 L120.50 212.50 L123.25 213.75 L170.50 242.75 L173.50 244.00 L174.00 244.75 L180.25 244.75 L230.25 214.50 L234.75 210.50 L236.50 208.00 L238.75 202.75 L239.50 198.75 L239.50 140.25 L238.75 137.00 L236.50 133.00 L233.50 130.00 L183.75 100.25 L182.50 99.00 L182.00 98.00 L182.00 40.00 L181.50 36.75 L178.75 32.25 L129.50 2.50 L126.50 1.00 L124.50 0.75 L124.00 0.00 Z M227.25 147.25 L228.75 148.75 L229.75 151.75 L229.75 197.50 L229.00 200.75 L227.75 203.25 L225.25 206.00 L222.25 208.00 L221.50 208.00 L217.25 211.00 L216.50 211.00 L212.25 214.00 L195.25 224.00 L194.25 225.00 L193.50 225.00 L190.25 227.00 L189.25 228.00 L185.50 230.00 L182.50 229.25 L180.75 227.50 L179.75 224.75 L179.75 179.50 L180.75 174.75 L182.00 172.75 L185.00 170.00 L222.75 147.00 L225.25 146.50 Z M112.25 147.25 L113.75 148.75 L114.75 151.25 L114.75 197.50 L114.00 201.00 L111.50 205.00 L107.25 208.00 L106.50 208.00 L102.25 211.00 L83.50 222.00 L79.25 225.00 L78.50 225.00 L73.00 228.75 L70.50 230.00 L68.00 229.50 L65.75 227.50 L65.00 226.00 L65.00 177.50 L66.00 174.50 L67.25 172.50 L70.00 170.00 L92.25 156.75 L96.50 153.75 L97.25 153.75 L107.75 147.00 L110.25 146.50 Z M169.75 47.75 L172.00 50.75 L172.00 100.00 L170.75 103.00 L168.00 106.25 L138.50 124.00 L134.25 127.00 L133.50 127.00 L129.25 130.00 L126.25 130.25 L125.00 129.75 L123.00 127.50 L122.50 125.75 L122.50 78.50 L123.75 74.50 L124.75 73.00 L128.50 69.75 L139.00 63.75 L162.75 49.00 L166.50 47.00 L168.25 47.00 Z"/></svg></span><span style="font-size:27px; font-weight:700; line-height:1; letter-spacing:-0.03em;">Approver Playbook</span></span>
+        <span data-m="eyebrow" style="display:inline-flex; align-items:center; gap:8px; min-height:28px; padding:0 12px 0 10px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; background:#ffffff; border:1px solid rgba(17,18,20,0.08); box-shadow:0 1px 2px rgba(17,18,20,0.04); color:#4a4d53;"><span aria-hidden="true" style="width:6px; height:6px; flex:none; border-radius:999px; background:oklch(0.55 0.17 290); box-shadow:0 0 0 3px oklch(0.55 0.17 290 / 0.16);"></span>Case study · Product design · StackAI concept</span>
+      </div>
+      <h1 style="margin:0 0 -0.12em; max-width:15ch; overflow:hidden; padding-bottom:0.18em; font-weight:500; font-size:clamp(40px, 5.4vw, 84px); line-height:1; letter-spacing:-0.055em; text-wrap:balance;"><span data-a="rise" style="display:inline-block;">Keeping AI Approvers in Sync</span></h1>
+      <p data-a="rv" style="margin:0; max-width:48ch; font-size:clamp(18px, 1.6vw, 23px); line-height:1.45; color:#4a4d53; text-wrap:balance;">When a builder changes an agent, StackAI drafts an update for the people who approve its decisions, and tells the builder once they’ve read it.</p>
+      <div data-a="rv" data-m="hstats" role="list" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px 0;"><span role="listitem" style="display:inline-flex; align-items:baseline; gap:8px; padding:2px clamp(14px, 2vw, 24px);"><strong style="font-size:clamp(18px, 1.5vw, 21px); font-weight:600; letter-spacing:-0.02em; color:#111214; font-variant-numeric:tabular-nums;">2</strong><span style="font-size:15px; color:#4a4d53;">clicks to brief approvers</span></span><span role="listitem" style="display:inline-flex; align-items:baseline; gap:8px; padding:2px clamp(14px, 2vw, 24px); border-left:1px solid #c9cbd1;"><strong style="font-size:clamp(18px, 1.5vw, 21px); font-weight:600; letter-spacing:-0.02em; color:#111214; font-variant-numeric:tabular-nums;">2</strong><span style="font-size:15px; color:#4a4d53;">clicks to catch up</span></span><span role="listitem" style="display:inline-flex; align-items:baseline; gap:8px; padding:2px clamp(14px, 2vw, 24px); border-left:1px solid #c9cbd1;"><strong style="font-size:clamp(18px, 1.5vw, 21px); font-weight:600; letter-spacing:-0.02em; color:#111214; font-variant-numeric:tabular-nums;">0</strong><span style="font-size:15px; color:#4a4d53;">new node types</span></span></div>
+      <div data-a="rv" style="display:flex; flex-direction:column; align-items:center; gap:16px; margin-top:4px;">
+        <div data-m="ctas" style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+          <a href="{{ demoUrl }}" target="_blank" rel="noopener" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:inline-flex; align-items:center; gap:10px; height:48px; padding:0 22px; border-radius:999px; background:#111214; color:#ffffff; font-size:15px; font-weight:500; transform:translateY(calc(var(--h, 0) * -2px)); box-shadow:0 6px 14px -8px rgba(17,18,20,0.45), 0 calc(var(--h, 0) * 16px) calc(var(--h, 0) * 28px) -14px rgba(17,18,20,0.5); transition:transform 400ms cubic-bezier(.2,.7,.2,1), box-shadow 400ms cubic-bezier(.2,.7,.2,1), background 200ms ease;" style-hover="background:#2a2c30; color:#ffffff;" style-focus="outline:none;">Try the prototype <span aria-hidden="true" style="display:inline-block; transform:translate(calc(var(--h, 0) * 2px), calc(var(--h, 0) * -2px)); transition:transform 400ms cubic-bezier(.2,.7,.2,1);">↗</span></a>
+        </div>
+        <p style="margin:0; max-width:60ch; font-size:13.5px; line-height:1.5; color:#5c5f63; text-wrap:balance;">A concept I designed while interviewing at StackAI. Not affiliated with StackAI. The store, people and refunds are fictional.</p>
+      </div>
+    </div>
+    <div data-a="rv" style="position:relative;">
+      <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-review.jpg" alt="The StackAI builder with the Approver update open in the side panel: What changed, What to check and Why drafted by StackAI, three approvers and a Publish and notify 3 approvers button." loading="lazy" style="display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+    </div>
+    <dl data-a="rv" style="margin:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:24px clamp(32px, 4vw, 56px); padding-top:28px; border-top:1px solid #dcdde1;">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <dt style="font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#5c5f63;">Role</dt>
+        <dd style="margin:0; max-width:34ch; font-size:16px; line-height:1.45; font-weight:500; text-wrap:pretty;">Product Designer: flows, wireframes, design system, prototype and coded build. Self-initiated, December 2026.</dd>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <dt style="font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#5c5f63;">Deliverables</dt>
+        <dd style="margin:-10px 0 0; display:flex; flex-direction:column; align-items:flex-start;">
+          <a href="{{ demoUrl }}" target="_blank" rel="noopener" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:16px; font-weight:500; color:#111214;" style-focus="outline:none;"><span style="position:relative;">Clickable prototype<span style="position:absolute; left:0; right:0; bottom:-2px; height:1px; background:currentColor; opacity:calc(0.25 + var(--h, 0) * 0.75); transition:opacity 300ms ease;"></span></span><span aria-hidden="true" style="display:inline-block; color:oklch(0.47 0.15 290); transform:translate(calc(var(--h, 0) * 2px), calc(var(--h, 0) * -2px)); transition:transform 400ms cubic-bezier(.2,.7,.2,1);">↗</span></a>
+          <span style="display:inline-flex; align-items:center; min-height:44px; font-size:16px; font-weight:500;">Flows, wireframes and design system (Figma)</span>
+          <span style="display:inline-flex; align-items:center; min-height:44px; font-size:16px; font-weight:500;">Coded build (Next.js)</span>
+        </dd>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <dt style="font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#5c5f63;">Built with</dt>
+        <dd data-stagger="1" style="margin:0; display:flex; flex-wrap:wrap; gap:8px;">
+          <span style="display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px 0 9px; border-radius:999px; background:#ffffff; border:1px solid #e3e4e8; font-size:14px; font-weight:500;"><img src="assets/logos/figma.svg" alt="" style="display:block; width:16px; height:16px; object-fit:contain;">Figma</span><span style="display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px 0 9px; border-radius:999px; background:#ffffff; border:1px solid #e3e4e8; font-size:14px; font-weight:500;"><img src="assets/logos/claude.svg" alt="" style="display:block; width:16px; height:16px; object-fit:contain;">Figma MCP + Claude</span><span style="display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px 0 9px; border-radius:999px; background:#ffffff; border:1px solid #e3e4e8; font-size:14px; font-weight:500;"><img src="assets/logos/claude.svg" alt="" style="display:block; width:16px; height:16px; object-fit:contain;">Claude Code</span><span style="display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px 0 9px; border-radius:999px; background:#ffffff; border:1px solid #e3e4e8; font-size:14px; font-weight:500;"><img src="assets/logos/nextjs.svg" alt="" style="display:block; width:16px; height:16px; object-fit:contain;">Next.js</span><span style="display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px 0 9px; border-radius:999px; background:#ffffff; border:1px solid #e3e4e8; font-size:14px; font-weight:500;"><img src="assets/logos/vercel.svg" alt="" style="display:block; width:16px; height:16px; object-fit:contain;">Vercel</span>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="problem" data-sec="1" data-screen-label="The Problem" style="background:#f1f2f4; padding:clamp(24px, 2.5vw, 40px) clamp(20px, 4vw, 64px) clamp(64px, 7vw, 104px);">
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(36px, 4vw, 56px);">
+    <div data-a="rv" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 48px;">
+      <div style="display:flex; flex-direction:column; gap:16px;"><span style="display:inline-flex; align-items:center; align-self:flex-start; gap:8px; height:28px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; background:#ffffff; border:1px solid rgba(17,18,20,0.08); box-shadow:0 1px 2px rgba(17,18,20,0.04); color:#4a4d53;"><span style="font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">01</span>The Problem</span><h2 style="margin:0; font-weight:500; font-size:clamp(30px, 2.8vw, 44px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance; max-width:16ch;">Approvers find out last</h2></div>
+      <p style="margin:0; max-width:40ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">StackAI agents can stop and ask a person before they act. When a builder changes the rules, the person’s job changes too, and nothing tells them.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(max(280px, calc((100% - 48px) / 3)), 1fr)); gap:24px;">
+      <article data-a="rv" style="display:flex; min-width:0; padding:6px; border-radius:26px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 14px 30px -18px rgba(17,18,20,0.16), 0 1px 2px rgba(17,18,20,0.04);">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; padding:clamp(22px, 2.2vw, 30px); border-radius:20px; background:#ffffff; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Same button, new meaning</span>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:clamp(20px, 1.7vw, 23px); font-weight:600; line-height:1.2; letter-spacing:-0.025em; text-wrap:balance;">The request looks the same</h3>
+            <p style="margin:0; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">A $35 refund used to be approved without a second look. After the change it reaches a person for a different reason, and nothing in the request says so.</p>
+          </div>
+        </div>
+      </article>
+      <article data-a="rv" style="display:flex; min-width:0; padding:6px; border-radius:26px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 14px 30px -18px rgba(17,18,20,0.16), 0 1px 2px rgba(17,18,20,0.04);">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; padding:clamp(22px, 2.2vw, 30px); border-radius:20px; background:#ffffff; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Nobody owns the briefing</span>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:clamp(20px, 1.7vw, 23px); font-weight:600; line-height:1.2; letter-spacing:-0.025em; text-wrap:balance;">The builder has to remember</h3>
+            <p style="margin:0; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">Telling approvers is a separate job: a Slack post, a doc, a meeting. It’s easy to skip, and there’s no record of who read it.</p>
+          </div>
+        </div>
+      </article>
+      <article data-a="rv" style="display:flex; min-width:0; padding:6px; border-radius:26px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 14px 30px -18px rgba(17,18,20,0.16), 0 1px 2px rgba(17,18,20,0.04);">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; padding:clamp(22px, 2.2vw, 30px); border-radius:20px; background:#ffffff; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Approvals drift</span>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:clamp(20px, 1.7vw, 23px); font-weight:600; line-height:1.2; letter-spacing:-0.025em; text-wrap:balance;">Rubber stamps, or the old rules</h3>
+            <p style="margin:0; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">An approver who doesn’t know why something reached them either approves it out of habit or judges it by the rules they had last month.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div data-a="rv" style="padding:6px; border-radius:28px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 18px 40px -24px rgba(17,18,20,0.2), 0 1px 2px rgba(17,18,20,0.04);">
+      <div style="position:relative; isolation:isolate; display:flex; flex-wrap:wrap; overflow:hidden; border-radius:22px; background:#0a0a0a; color:#ffffff; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+        <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; justify-content:space-between; gap:32px; padding:clamp(26px, 3.2vw, 44px);">
+          <div aria-hidden="true" style="position:absolute; inset:0; z-index:-1; background:radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1.3px) 0 0 / 22px 22px; -webkit-mask-image:radial-gradient(60% 90% at 50% 100%, #000, transparent 75%); mask-image:radial-gradient(60% 90% at 50% 100%, #000, transparent 75%); pointer-events:none;"></div>
+          <div aria-hidden="true" style="position:absolute; left:20%; bottom:-70%; z-index:-1; width:60%; height:160%; border-radius:50%; background:radial-gradient(closest-side, oklch(0.52 0.18 290 / 0.55), oklch(0.42 0.14 270 / 0.25) 60%, transparent 100%); filter:blur(30px); pointer-events:none;"></div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.82 0.1 295);">The bet</span>
+            <h3 style="margin:0; max-width:16ch; font-weight:500; font-size:clamp(26px, 2.6vw, 38px); line-height:1.05; letter-spacing:-0.035em; text-wrap:balance; color:#ffffff;">Brief approvers in the same flow as the change</h3>
+          </div>
+          <p style="margin:0; display:flex; align-items:center; gap:10px; font-size:16px; font-weight:500; color:rgba(255,255,255,0.92);"><svg viewBox="0 0 24 24" aria-hidden="true" style="flex:none; width:18px; height:18px; fill:none; stroke:oklch(0.82 0.1 295); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"></path></svg>A person still approves every refund that reaches them.</p>
+        </div>
+        <div style="flex:1.6 1 380px; min-width:0; display:flex; align-items:center; padding:clamp(26px, 3.2vw, 44px);">
+          <ol data-stagger="1" style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:clamp(16px, 1.8vw, 24px);">
+            <li style="display:flex; align-items:center; gap:16px;"><span style="flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:999px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); box-sizing:border-box; font-size:12.5px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.82 0.1 295);">01</span><span style="font-size:clamp(18px, 1.6vw, 22px); line-height:1.35; font-weight:500; letter-spacing:-0.015em; color:#ffffff; text-wrap:pretty;">StackAI spots a change that affects approvers</span></li>
+            <li style="display:flex; align-items:center; gap:16px;"><span style="flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:999px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); box-sizing:border-box; font-size:12.5px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.82 0.1 295);">02</span><span style="font-size:clamp(18px, 1.6vw, 22px); line-height:1.35; font-weight:500; letter-spacing:-0.015em; color:#ffffff; text-wrap:pretty;">It drafts the update; the builder edits and sends it</span></li>
+            <li style="display:flex; align-items:center; gap:16px;"><span style="flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:999px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); box-sizing:border-box; font-size:12.5px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.82 0.1 295);">03</span><span style="font-size:clamp(18px, 1.6vw, 22px); line-height:1.35; font-weight:500; letter-spacing:-0.015em; color:#ffffff; text-wrap:pretty;">Approvers confirm, and the builder sees who’s caught up</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow" data-sec="1" data-screen-label="The Flow" style="background:#fafaf8; padding:clamp(80px, 9vw, 136px) clamp(20px, 4vw, 64px);">
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(36px, 4vw, 56px);">
+    <div data-a="rv" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 48px;">
+      <div style="display:flex; flex-direction:column; gap:16px;"><span style="display:inline-flex; align-items:center; align-self:flex-start; gap:8px; height:28px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; background:#ffffff; border:1px solid rgba(17,18,20,0.08); box-shadow:0 1px 2px rgba(17,18,20,0.04); color:#4a4d53;"><span style="font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">02</span>The Flow</span><h2 style="margin:0; font-weight:500; font-size:clamp(30px, 2.8vw, 44px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance; max-width:16ch;">One change, start to finish</h2></div>
+      <p style="margin:0; max-width:40ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">A store’s Refund agent, three people and one new rule. Each step is a single screen in the prototype.</p>
+    </div>
+    <ol data-a="rv" style="margin:0; padding:clamp(24px, 3vw, 40px); list-style:none; border-radius:26px; background:#ffffff; border:1px solid #e3e4e8;">
+        <li style="display:grid; grid-template-columns:44px minmax(0, 1fr); gap:0 clamp(16px, 2vw, 28px);">
+          <div aria-hidden="true" style="position:relative; display:flex; justify-content:center;"><span style="position:relative; z-index:1; display:grid; place-items:center; width:44px; height:44px; border-radius:999px; background:#111214; color:#ffffff; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;">01</span><span style="position:absolute; top:52px; bottom:-6px; left:50%; width:2px; margin-left:-1px; background:repeating-linear-gradient(180deg, #c9cbd1 0 6px, transparent 6px 12px);"></span></div>
+          <div style="display:flex; flex-direction:column; gap:8px; padding:8px 0 clamp(26px, 3vw, 36px);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;"><span style="display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px; background:#111214; color:#ffffff; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Builder</span><h3 style="margin:0; font-size:clamp(19px, 1.6vw, 22px); font-weight:600; line-height:1.25; letter-spacing:-0.02em;">Maya adds a rule</h3></div>
+            <p style="margin:0; max-width:62ch; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The Refund agent approves refunds under $100 on its own. Maya adds “refunds this month greater than 0” to the If/Else node, so repeat refunds go to a person too.</p>
+          </div>
+        </li>
+        <li style="display:grid; grid-template-columns:44px minmax(0, 1fr); gap:0 clamp(16px, 2vw, 28px);">
+          <div aria-hidden="true" style="position:relative; display:flex; justify-content:center;"><span style="position:relative; z-index:1; display:grid; place-items:center; width:44px; height:44px; border-radius:999px; background:#111214; color:#ffffff; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;">02</span><span style="position:absolute; top:52px; bottom:-6px; left:50%; width:2px; margin-left:-1px; background:repeating-linear-gradient(180deg, #c9cbd1 0 6px, transparent 6px 12px);"></span></div>
+          <div style="display:flex; flex-direction:column; gap:8px; padding:8px 0 clamp(26px, 3vw, 36px);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;"><span style="display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px; background:oklch(0.95 0.035 290); color:oklch(0.47 0.15 290); font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">StackAI</span><h3 style="margin:0; font-size:clamp(19px, 1.6vw, 22px); font-weight:600; line-height:1.25; letter-spacing:-0.02em;">StackAI flags the approval node</h3></div>
+            <p style="margin:0; max-width:62ch; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The Slack “Send and Wait for Response” node now gets new requests. It’s marked “Update needed”, and StackAI drafts what changed, what to check and why.</p>
+          </div>
+        </li>
+        <li style="display:grid; grid-template-columns:44px minmax(0, 1fr); gap:0 clamp(16px, 2vw, 28px);">
+          <div aria-hidden="true" style="position:relative; display:flex; justify-content:center;"><span style="position:relative; z-index:1; display:grid; place-items:center; width:44px; height:44px; border-radius:999px; background:#111214; color:#ffffff; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;">03</span><span style="position:absolute; top:52px; bottom:-6px; left:50%; width:2px; margin-left:-1px; background:repeating-linear-gradient(180deg, #c9cbd1 0 6px, transparent 6px 12px);"></span></div>
+          <div style="display:flex; flex-direction:column; gap:8px; padding:8px 0 clamp(26px, 3vw, 36px);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;"><span style="display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px; background:#111214; color:#ffffff; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Builder</span><h3 style="margin:0; font-size:clamp(19px, 1.6vw, 22px); font-weight:600; line-height:1.25; letter-spacing:-0.02em;">Maya reviews and publishes</h3></div>
+            <p style="margin:0; max-width:62ch; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The update opens in the node’s side panel. Who gets it comes from the members of #refund-approvals. She edits, then publishes and notifies 3 approvers.</p>
+          </div>
+        </li>
+        <li style="display:grid; grid-template-columns:44px minmax(0, 1fr); gap:0 clamp(16px, 2vw, 28px);">
+          <div aria-hidden="true" style="position:relative; display:flex; justify-content:center;"><span style="position:relative; z-index:1; display:grid; place-items:center; width:44px; height:44px; border-radius:999px; background:#111214; color:#ffffff; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;">04</span><span style="position:absolute; top:52px; bottom:-6px; left:50%; width:2px; margin-left:-1px; background:repeating-linear-gradient(180deg, #c9cbd1 0 6px, transparent 6px 12px);"></span></div>
+          <div style="display:flex; flex-direction:column; gap:8px; padding:8px 0 clamp(26px, 3vw, 36px);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;"><span style="display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px; background:oklch(0.95 0.045 75); color:oklch(0.45 0.12 60); font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Approver</span><h3 style="margin:0; font-size:clamp(19px, 1.6vw, 22px); font-weight:600; line-height:1.25; letter-spacing:-0.02em;">Sam gets a heads-up in Slack</h3></div>
+            <p style="margin:0; max-width:62ch; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">One message from the StackAI app: the Refund agent has 1 new rule. About 2 minutes.</p>
+          </div>
+        </li>
+        <li style="display:grid; grid-template-columns:44px minmax(0, 1fr); gap:0 clamp(16px, 2vw, 28px);">
+          <div aria-hidden="true" style="position:relative; display:flex; justify-content:center;"><span style="position:relative; z-index:1; display:grid; place-items:center; width:44px; height:44px; border-radius:999px; background:#111214; color:#ffffff; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;">05</span><span style="position:absolute; top:52px; bottom:-6px; left:50%; width:2px; margin-left:-1px; background:repeating-linear-gradient(180deg, #c9cbd1 0 6px, transparent 6px 12px);"></span></div>
+          <div style="display:flex; flex-direction:column; gap:8px; padding:8px 0 clamp(26px, 3vw, 36px);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;"><span style="display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px; background:oklch(0.95 0.045 75); color:oklch(0.45 0.12 60); font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Approver</span><h3 style="margin:0; font-size:clamp(19px, 1.6vw, 22px); font-weight:600; line-height:1.25; letter-spacing:-0.02em;">Sam reads it and confirms</h3></div>
+            <p style="margin:0; max-width:62ch; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The playbook opens on What’s new. He can try a practice case, then clicks Got it.</p>
+          </div>
+        </li>
+        <li style="display:grid; grid-template-columns:44px minmax(0, 1fr); gap:0 clamp(16px, 2vw, 28px);">
+          <div aria-hidden="true" style="position:relative; display:flex; justify-content:center;"><span style="position:relative; z-index:1; display:grid; place-items:center; width:44px; height:44px; border-radius:999px; background:#111214; color:#ffffff; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;">06</span><span style="position:absolute; top:52px; bottom:-6px; left:50%; width:2px; margin-left:-1px; background:repeating-linear-gradient(180deg, #c9cbd1 0 6px, transparent 6px 12px);"></span></div>
+          <div style="display:flex; flex-direction:column; gap:8px; padding:8px 0 clamp(26px, 3vw, 36px);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;"><span style="display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px; background:#111214; color:#ffffff; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Builder</span><h3 style="margin:0; font-size:clamp(19px, 1.6vw, 22px); font-weight:600; line-height:1.25; letter-spacing:-0.02em;">Maya sees who’s caught up</h3></div>
+            <p style="margin:0; max-width:62ch; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">Once all three confirm, she gets “All 3 approvers are up to date” in Slack.</p>
+          </div>
+        </li>
+        <li style="display:grid; grid-template-columns:44px minmax(0, 1fr); gap:0 clamp(16px, 2vw, 28px);">
+          <div aria-hidden="true" style="position:relative; display:flex; justify-content:center;"><span style="position:relative; z-index:1; display:grid; place-items:center; width:44px; height:44px; border-radius:999px; background:#111214; color:#ffffff; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;">07</span></div>
+          <div style="display:flex; flex-direction:column; gap:8px; padding:8px 0 0;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;"><span style="display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:999px; background:oklch(0.95 0.045 75); color:oklch(0.45 0.12 60); font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Approver</span><h3 style="margin:0; font-size:clamp(19px, 1.6vw, 22px); font-weight:600; line-height:1.25; letter-spacing:-0.02em;">Next day, a repeat refund</h3></div>
+            <p style="margin:0; max-width:62ch; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">A $35 request lands in #refund-approvals with the customer’s refunds this month and a “New rule” tag that repeats the check.</p>
+          </div>
+        </li>
+    </ol>
+  </div>
+</section>
+
+<section id="screens" data-sec="1" data-screen-label="Screens" style="position:relative; isolation:isolate; overflow:hidden; background:#f1f2f4; padding:clamp(80px, 9vw, 136px) clamp(20px, 4vw, 64px);">
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(56px, 6vw, 88px);">
+    <div data-a="rv" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 48px;">
+      <div style="display:flex; flex-direction:column; gap:16px;"><span style="display:inline-flex; align-items:center; align-self:flex-start; gap:8px; height:28px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; background:#ffffff; border:1px solid rgba(17,18,20,0.08); box-shadow:0 1px 2px rgba(17,18,20,0.04); color:#4a4d53;"><span style="font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">03</span>The Screens</span><h2 style="margin:0; font-weight:500; font-size:clamp(30px, 2.8vw, 44px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance; max-width:16ch;">What each person sees</h2></div>
+      <p style="margin:0; max-width:40ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The builder stays in StackAI. Approvers stay in Slack, and open the playbook only to catch up.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:clamp(72px, 8vw, 128px);">
+    <article data-a="rv" style="display:flex; flex-wrap:wrap; flex-direction:row; align-items:center; gap:clamp(28px, 4vw, 72px);">
+      <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">01</span>
+        <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">Flag it where the change happens</h3>
+        <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The approval node that now gets new requests is marked “Update needed”. Maya doesn’t have to remember who to tell.</p>
+      </div>
+      <div style="flex:1.8 1 480px; min-width:0;">
+        <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-flag.jpg" alt="The builder canvas: the Send and Wait for Response node tagged Update needed, with a yellow card in the side panel." loading="lazy" style="display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+      </div>
+    </article>
+    <article data-a="rv" style="display:flex; flex-wrap:wrap; flex-direction:row-reverse; align-items:center; gap:clamp(28px, 4vw, 72px);">
+      <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">02</span>
+        <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">Review before it goes out</h3>
+        <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">StackAI’s draft opens in the node’s panel, like every other StackAI setting. Who gets it is pulled from the channel and saved.</p>
+      </div>
+      <div style="flex:1.8 1 480px; min-width:0;">
+        <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-review.jpg" alt="The Approver update panel with What changed, What to check and Why drafted by StackAI, three approvers checked and a Publish and notify 3 approvers button." loading="lazy" style="display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+      </div>
+    </article>
+    <article data-a="rv" style="display:flex; flex-wrap:wrap; flex-direction:row; align-items:center; gap:clamp(28px, 4vw, 72px);">
+      <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">03</span>
+        <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">A heads-up in Slack</h3>
+        <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">Approvers already work in Slack, so the update starts there. One message, one button.</p>
+      </div>
+      <div style="flex:1.8 1 480px; min-width:0;">
+        <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-heads-up.jpg" alt="A Slack direct message from the StackAI app: The Refund agent has 1 new rule, with a See what’s new button." loading="lazy" style="display:block; width:100%; aspect-ratio:1238/496; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+      </div>
+    </article>
+    <article data-a="rv" style="display:flex; flex-wrap:wrap; flex-direction:row-reverse; align-items:center; gap:clamp(28px, 4vw, 72px);">
+      <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">04</span>
+        <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">What’s new, first</h3>
+        <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The playbook leads with the change and what to check. The rest of the agent’s rules, past cases and a practice case sit below.</p>
+      </div>
+      <div style="flex:1.8 1 480px; min-width:0;">
+        <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-playbook.jpg" alt="The approver playbook for the Refund agent, opening on What’s new with Got it and Try a practice case buttons, and the two reasons a refund comes to an approver." loading="lazy" style="display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+      </div>
+    </article>
+    <article data-a="rv" style="display:flex; flex-wrap:wrap; flex-direction:row; align-items:center; gap:clamp(28px, 4vw, 72px);">
+      <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">05</span>
+        <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">The builder sees who’s caught up</h3>
+        <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">When everyone has clicked Got it, Maya is told. If someone hasn’t, she knows who to nudge.</p>
+      </div>
+      <div style="flex:1.8 1 480px; min-width:0;">
+        <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-maya.jpg" alt="A Slack message to Maya from StackAI saying all 3 approvers are up to date." loading="lazy" style="display:block; width:100%; aspect-ratio:1238/496; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+      </div>
+    </article>
+    <article data-a="rv" style="display:flex; flex-wrap:wrap; flex-direction:row-reverse; align-items:center; gap:clamp(28px, 4vw, 72px);">
+      <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">06</span>
+        <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">The request carries the context</h3>
+        <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The next day’s request shows the customer’s refunds this month and repeats the new check, so Sam can decide in the message.</p>
+      </div>
+      <div style="flex:1.8 1 480px; min-width:0;">
+        <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-approval-done.jpg" alt="A Slack approval request in #refund-approvals: a $35 refund from Dana P. with 3 refunds this month, a New rule tag, disapproved by Sam with store credit offered." loading="lazy" style="display:block; width:100%; aspect-ratio:1238/806; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section id="decisions" data-sec="1" data-screen-label="Design Decisions" style="background:#fafaf8; padding:clamp(80px, 9vw, 136px) clamp(20px, 4vw, 64px);">
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(36px, 4vw, 56px);">
+    <div data-a="rv" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 48px;">
+      <div style="display:flex; flex-direction:column; gap:16px;"><span style="display:inline-flex; align-items:center; align-self:flex-start; gap:8px; height:28px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; background:#ffffff; border:1px solid rgba(17,18,20,0.08); box-shadow:0 1px 2px rgba(17,18,20,0.04); color:#4a4d53;"><span style="font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">04</span>Design Decisions</span><h2 style="margin:0; font-weight:500; font-size:clamp(30px, 2.8vw, 44px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance; max-width:16ch;">Fit StackAI as it is today</h2></div>
+      <p style="margin:0; max-width:40ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">Six choices that keep this a small addition to StackAI rather than a new product.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(max(280px, calc((100% - 48px) / 3)), 1fr)); gap:24px;">
+      <article data-a="rv" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:flex; min-width:0; padding:6px; border-radius:26px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 14px 30px -18px rgba(17,18,20,0.16), 0 1px 2px rgba(17,18,20,0.04); transform:translateY(calc(var(--h, 0) * -6px)); transition:transform 500ms cubic-bezier(.2,.7,.2,1), box-shadow 500ms cubic-bezier(.2,.7,.2,1);">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; padding:clamp(22px, 2.2vw, 30px); border-radius:20px; background:#ffffff; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Built from StackAI parts</span>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:clamp(20px, 1.7vw, 23px); font-weight:600; line-height:1.2; letter-spacing:-0.025em; text-wrap:balance;">No new node</h3>
+            <p style="margin:0; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">Approvals already run through Slack’s “Send and Wait for Response” node, with an If/Else after it. The update lives on that node instead of a new “human approval” step.</p>
+          </div>
+        </div>
+      </article>
+      <article data-a="rv" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:flex; min-width:0; padding:6px; border-radius:26px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 14px 30px -18px rgba(17,18,20,0.16), 0 1px 2px rgba(17,18,20,0.04); transform:translateY(calc(var(--h, 0) * -6px)); transition:transform 500ms cubic-bezier(.2,.7,.2,1), box-shadow 500ms cubic-bezier(.2,.7,.2,1);">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; padding:clamp(22px, 2.2vw, 30px); border-radius:20px; background:#ffffff; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Flag at the moment of change</span>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:clamp(20px, 1.7vw, 23px); font-weight:600; line-height:1.2; letter-spacing:-0.025em; text-wrap:balance;">The builder doesn’t have to remember</h3>
+            <p style="margin:0; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">StackAI notices when a change sends new requests to an approval node, and flags that node on the canvas.</p>
+          </div>
+        </div>
+      </article>
+      <article data-a="rv" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:flex; min-width:0; padding:6px; border-radius:26px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 14px 30px -18px rgba(17,18,20,0.16), 0 1px 2px rgba(17,18,20,0.04); transform:translateY(calc(var(--h, 0) * -6px)); transition:transform 500ms cubic-bezier(.2,.7,.2,1), box-shadow 500ms cubic-bezier(.2,.7,.2,1);">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; padding:clamp(22px, 2.2vw, 30px); border-radius:20px; background:#ffffff; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.47 0.15 290);">AI drafts, builder sends</span>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:clamp(20px, 1.7vw, 23px); font-weight:600; line-height:1.2; letter-spacing:-0.025em; text-wrap:balance;">Nothing reaches approvers unread</h3>
+            <p style="margin:0; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">StackAI writes what changed, what to check and why. Maya edits it, and nothing goes out until she publishes.</p>
+          </div>
+        </div>
+      </article>
+      <article data-a="rv" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:flex; min-width:0; padding:6px; border-radius:26px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 14px 30px -18px rgba(17,18,20,0.16), 0 1px 2px rgba(17,18,20,0.04); transform:translateY(calc(var(--h, 0) * -6px)); transition:transform 500ms cubic-bezier(.2,.7,.2,1), box-shadow 500ms cubic-bezier(.2,.7,.2,1);">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; padding:clamp(22px, 2.2vw, 30px); border-radius:20px; background:#ffffff; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Recipients from the channel</span>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:clamp(20px, 1.7vw, 23px); font-weight:600; line-height:1.2; letter-spacing:-0.025em; text-wrap:balance;">Who gets it is already known</h3>
+            <p style="margin:0; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The list comes from #refund-approvals, the channel the node posts to. Maya confirms it once, and it’s saved.</p>
+          </div>
+        </div>
+      </article>
+      <article data-a="rv" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:flex; min-width:0; padding:6px; border-radius:26px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 14px 30px -18px rgba(17,18,20,0.16), 0 1px 2px rgba(17,18,20,0.04); transform:translateY(calc(var(--h, 0) * -6px)); transition:transform 500ms cubic-bezier(.2,.7,.2,1), box-shadow 500ms cubic-bezier(.2,.7,.2,1);">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; padding:clamp(22px, 2.2vw, 30px); border-radius:20px; background:#ffffff; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Slack first</span>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:clamp(20px, 1.7vw, 23px); font-weight:600; line-height:1.2; letter-spacing:-0.025em; text-wrap:balance;">Meet approvers where they approve</h3>
+            <p style="margin:0; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">Approvers never need the builder. The heads-up, the confirmation and the next request all happen in Slack.</p>
+          </div>
+        </div>
+      </article>
+      <article data-a="rv" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:flex; min-width:0; padding:6px; border-radius:26px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 14px 30px -18px rgba(17,18,20,0.16), 0 1px 2px rgba(17,18,20,0.04); transform:translateY(calc(var(--h, 0) * -6px)); transition:transform 500ms cubic-bezier(.2,.7,.2,1), box-shadow 500ms cubic-bezier(.2,.7,.2,1);">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; padding:clamp(22px, 2.2vw, 30px); border-radius:20px; background:#ffffff; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Close the loop</span>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <h3 style="margin:0; font-size:clamp(20px, 1.7vw, 23px); font-weight:600; line-height:1.2; letter-spacing:-0.025em; text-wrap:balance;">The builder sees who’s caught up</h3>
+            <p style="margin:0; font-size:16px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">Got it is a confirmation, not a quiz. Practice is optional and unscored, so catching up takes about 2 minutes.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="process" data-sec="1" data-screen-label="Process" style="background:#f1f2f4; padding:clamp(80px, 9vw, 136px) clamp(20px, 4vw, 64px);">
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(36px, 4vw, 56px);">
+    <div data-a="rv" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 48px;">
+      <div style="display:flex; flex-direction:column; gap:16px;"><span style="display:inline-flex; align-items:center; align-self:flex-start; gap:8px; height:28px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; background:#ffffff; border:1px solid rgba(17,18,20,0.08); box-shadow:0 1px 2px rgba(17,18,20,0.04); color:#4a4d53;"><span style="font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">05</span>The Process</span><h2 style="margin:0; font-weight:500; font-size:clamp(30px, 2.8vw, 44px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance; max-width:16ch;">Figma to code with AI in the loop</h2></div>
+      <p style="margin:0; max-width:40ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">I drew every screen in Figma through Claude and the Figma MCP, reviewed it myself, then built the same screens in code.</p>
+    </div>
+    <ol data-a="rv" data-stagger="1" style="margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(max(140px, calc((100% - 36px) / 4)), 1fr)); gap:12px;"><li style="min-width:0; display:flex; flex-direction:column; gap:6px; padding:16px 18px; border-radius:16px; background:#ffffff; border:1px solid #e3e4e8;"><span style="font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">01</span><span style="font-size:16px; font-weight:600; letter-spacing:-0.015em;">Kickoff</span><span style="font-size:14px; line-height:1.4; color:#5c5f63;">Brief and scope</span></li><li style="min-width:0; display:flex; flex-direction:column; gap:6px; padding:16px 18px; border-radius:16px; background:#ffffff; border:1px solid #e3e4e8;"><span style="font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">02</span><span style="font-size:16px; font-weight:600; letter-spacing:-0.015em;">Flows</span><span style="font-size:14px; line-height:1.4; color:#5c5f63;">Swimlanes: Maya, StackAI, Sam</span></li><li style="min-width:0; display:flex; flex-direction:column; gap:6px; padding:16px 18px; border-radius:16px; background:#ffffff; border:1px solid #e3e4e8;"><span style="font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">03</span><span style="font-size:16px; font-weight:600; letter-spacing:-0.015em;">Wireframes</span><span style="font-size:14px; line-height:1.4; color:#5c5f63;">Six steps, one screen each</span></li><li style="min-width:0; display:flex; flex-direction:column; gap:6px; padding:16px 18px; border-radius:16px; background:#ffffff; border:1px solid #e3e4e8;"><span style="font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">04</span><span style="font-size:16px; font-weight:600; letter-spacing:-0.015em;">Review</span><span style="font-size:14px; line-height:1.4; color:#5c5f63;">Cut and reorder</span></li><li style="min-width:0; display:flex; flex-direction:column; gap:6px; padding:16px 18px; border-radius:16px; background:#ffffff; border:1px solid #e3e4e8;"><span style="font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">05</span><span style="font-size:16px; font-weight:600; letter-spacing:-0.015em;">Foundations</span><span style="font-size:14px; line-height:1.4; color:#5c5f63;">Tokens, type and components</span></li><li style="min-width:0; display:flex; flex-direction:column; gap:6px; padding:16px 18px; border-radius:16px; background:#ffffff; border:1px solid #e3e4e8;"><span style="font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">06</span><span style="font-size:16px; font-weight:600; letter-spacing:-0.015em;">Hi-fi</span><span style="font-size:14px; line-height:1.4; color:#5c5f63;">9 screens in StackAI’s style</span></li><li style="min-width:0; display:flex; flex-direction:column; gap:6px; padding:16px 18px; border-radius:16px; background:#ffffff; border:1px solid #e3e4e8;"><span style="font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">07</span><span style="font-size:16px; font-weight:600; letter-spacing:-0.015em;">Prototype</span><span style="font-size:14px; line-height:1.4; color:#5c5f63;">Clickable in Figma</span></li><li style="min-width:0; display:flex; flex-direction:column; gap:6px; padding:16px 18px; border-radius:16px; background:#ffffff; border:1px solid #e3e4e8;"><span style="font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">08</span><span style="font-size:16px; font-weight:600; letter-spacing:-0.015em;">Code</span><span style="font-size:14px; line-height:1.4; color:#5c5f63;">Next.js + Tailwind</span></li></ol>
+    <div data-a="rv" style="display:flex; flex-direction:column; gap:16px;">
+      <div style="display:flex; flex-direction:column; gap:10px;"><span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#5c5f63;">What changed in review</span><p style="margin:0; max-width:52ch; font-size:17px; line-height:1.55; color:#3f4247; text-wrap:pretty;">Two design reviews, each against one question: could someone land on this and get it in seconds?</p></div>
+      <div style="padding:clamp(8px, 1.4vw, 16px) clamp(24px, 3vw, 40px); border-radius:26px; background:#ffffff; border:1px solid #e3e4e8;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:10px 24px; padding:18px 0; border-bottom:1px solid #ececef;">
+          <span style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.45; color:#3f4247;"><span style="flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:62px; height:24px; padding:0 10px; box-sizing:border-box; border-radius:999px; background:#e6e9ee; color:#3f4247; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Before</span>Too much to take in</span>
+          <span style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.45; font-weight:500; color:#111214;"><span style="flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:62px; height:24px; padding:0 10px; box-sizing:border-box; border-radius:999px; background:oklch(0.47 0.15 290); color:#ffffff; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">After</span>Cut to one example, a $35 repeat refund, and seven steps you can follow in seconds.</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:10px 24px; padding:18px 0; border-bottom:1px solid #ececef;">
+          <span style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.45; color:#3f4247;"><span style="flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:62px; height:24px; padding:0 10px; box-sizing:border-box; border-radius:999px; background:#e6e9ee; color:#3f4247; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Before</span>A “human approval” node StackAI doesn’t have</span>
+          <span style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.45; font-weight:500; color:#111214;"><span style="flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:62px; height:24px; padding:0 10px; box-sizing:border-box; border-radius:999px; background:oklch(0.47 0.15 290); color:#ffffff; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">After</span>Read StackAI’s docs and rebuilt it on the real Slack “Send and Wait for Response” node and a second If/Else.</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:10px 24px; padding:18px 0; border-bottom:1px solid #ececef;">
+          <span style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.45; color:#3f4247;"><span style="flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:62px; height:24px; padding:0 10px; box-sizing:border-box; border-radius:999px; background:#e6e9ee; color:#3f4247; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Before</span>A modal over the canvas</span>
+          <span style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.45; font-weight:500; color:#111214;"><span style="flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:62px; height:24px; padding:0 10px; box-sizing:border-box; border-radius:999px; background:oklch(0.47 0.15 290); color:#ffffff; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">After</span>Moved the update into the node’s side panel, where StackAI keeps every other setting.</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:10px 24px; padding:18px 0; border-bottom:1px solid #ececef;">
+          <span style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.45; color:#3f4247;"><span style="flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:62px; height:24px; padding:0 10px; box-sizing:border-box; border-radius:999px; background:#e6e9ee; color:#3f4247; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Before</span>Recipients added at the end</span>
+          <span style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.45; font-weight:500; color:#111214;"><span style="flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:62px; height:24px; padding:0 10px; box-sizing:border-box; border-radius:999px; background:oklch(0.47 0.15 290); color:#ffffff; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">After</span>Moved “Who gets it” into the review panel, before Publish.</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:10px 24px; padding:18px 0; ">
+          <span style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.45; color:#3f4247;"><span style="flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:62px; height:24px; padding:0 10px; box-sizing:border-box; border-radius:999px; background:#e6e9ee; color:#3f4247; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">Before</span>No history in the request</span>
+          <span style="display:flex; align-items:flex-start; gap:12px; font-size:16px; line-height:1.45; font-weight:500; color:#111214;"><span style="flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:62px; height:24px; padding:0 10px; box-sizing:border-box; border-radius:999px; background:oklch(0.47 0.15 290); color:#ffffff; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;">After</span>Added the customer’s refunds this month to the Slack request, so the new check can be done there.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof" data-sec="1" data-screen-label="Proof" style="background:#fafaf8; padding:clamp(80px, 9vw, 136px) clamp(20px, 4vw, 64px);">
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(36px, 4vw, 56px);">
+    <div data-a="rv" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 48px;">
+      <div style="display:flex; flex-direction:column; gap:16px;"><span style="display:inline-flex; align-items:center; align-self:flex-start; gap:8px; height:28px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; background:#ffffff; border:1px solid rgba(17,18,20,0.08); box-shadow:0 1px 2px rgba(17,18,20,0.04); color:#4a4d53;"><span style="font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">06</span>Proof</span><h2 style="margin:0; font-weight:500; font-size:clamp(30px, 2.8vw, 44px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance; max-width:16ch;">What I checked</h2></div>
+      <p style="margin:0; max-width:40ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">This is a design concept, so the proof is the prototype itself: how short each path is, whether every link works, and whether it matches StackAI as it is today.</p>
+    </div>
+    <div data-a="rv" style="padding:6px; border-radius:28px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 18px 40px -24px rgba(17,18,20,0.2), 0 1px 2px rgba(17,18,20,0.04);">
+      <div data-stagger="1" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:1px; overflow:hidden; border-radius:22px; background:#ececef; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+        <div style="display:flex; flex-direction:column; gap:8px; padding:clamp(18px, 2vw, 26px) clamp(20px, 2.4vw, 30px); background:#ffffff;">
+          <span style="display:flex; align-items:baseline; gap:6px; font-weight:500; font-size:clamp(36px, 3.4vw, 52px); line-height:1; letter-spacing:-0.05em; font-variant-numeric:tabular-nums;">2</span>
+          <span style="max-width:28ch; font-size:15px; line-height:1.4; color:#5c5f63; text-wrap:pretty;">clicks for Maya, from the flag to approvers notified</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; padding:clamp(18px, 2vw, 26px) clamp(20px, 2.4vw, 30px); background:#ffffff;">
+          <span style="display:flex; align-items:baseline; gap:6px; font-weight:500; font-size:clamp(36px, 3.4vw, 52px); line-height:1; letter-spacing:-0.05em; font-variant-numeric:tabular-nums;">2</span>
+          <span style="max-width:28ch; font-size:15px; line-height:1.4; color:#5c5f63; text-wrap:pretty;">clicks for Sam, from the Slack message to Got it</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; padding:clamp(18px, 2vw, 26px) clamp(20px, 2.4vw, 30px); background:#ffffff;">
+          <span style="display:flex; align-items:baseline; gap:6px; font-weight:500; font-size:clamp(36px, 3.4vw, 52px); line-height:1; letter-spacing:-0.05em; font-variant-numeric:tabular-nums;">20/20</span>
+          <span style="max-width:28ch; font-size:15px; line-height:1.4; color:#5c5f63; text-wrap:pretty;">Figma prototype links go to the right screen</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; padding:clamp(18px, 2vw, 26px) clamp(20px, 2.4vw, 30px); background:#ffffff;">
+          <span style="display:flex; align-items:baseline; gap:6px; font-weight:500; font-size:clamp(36px, 3.4vw, 52px); line-height:1; letter-spacing:-0.05em; font-variant-numeric:tabular-nums;">0</span>
+          <span style="max-width:28ch; font-size:15px; line-height:1.4; color:#5c5f63; text-wrap:pretty;">errors across the 9 steps of the coded build</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:24px;">
+      <article data-a="rv" style="display:flex; min-width:0; padding:6px; border-radius:26px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 14px 30px -18px rgba(17,18,20,0.16), 0 1px 2px rgba(17,18,20,0.04);">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; padding:clamp(22px, 2.2vw, 30px); border-radius:20px; background:#ffffff; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.5 0.13 155);">Matches StackAI’s docs</span>
+          <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px;"><li style="display:flex; align-items:flex-start; gap:10px; font-size:15.5px; line-height:1.5; color:#3f4247;"><span aria-hidden="true" style="flex:none; margin-top:2px; font-weight:700; color:oklch(0.5 0.13 155);">✓</span><span>Slack approvals use “Send and Wait for Response”, with Approve and Disapprove buttons</span></li><li style="display:flex; align-items:flex-start; gap:10px; font-size:15.5px; line-height:1.5; color:#3f4247;"><span aria-hidden="true" style="flex:none; margin-top:2px; font-weight:700; color:oklch(0.5 0.13 155);">✓</span><span>Branching on the answer uses a second If/Else node</span></li><li style="display:flex; align-items:flex-start; gap:10px; font-size:15.5px; line-height:1.5; color:#3f4247;"><span aria-hidden="true" style="flex:none; margin-top:2px; font-weight:700; color:oklch(0.5 0.13 155);">✓</span><span>Zendesk actions: Add Comment, Update Ticket and others</span></li><li style="display:flex; align-items:flex-start; gap:10px; font-size:15.5px; line-height:1.5; color:#3f4247;"><span aria-hidden="true" style="flex:none; margin-top:2px; font-weight:700; color:oklch(0.5 0.13 155);">✓</span><span>Shopify has no refund action, so refunds go through Send HTTP Request</span></li></ul>
+        </div>
+      </article>
+      <article data-a="rv" style="display:flex; min-width:0; padding:6px; border-radius:26px; background:#f8f8f9; border:1px solid #ececef; box-shadow:0 14px 30px -18px rgba(17,18,20,0.16), 0 1px 2px rgba(17,18,20,0.04);">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:14px; padding:clamp(22px, 2.2vw, 30px); border-radius:20px; background:#ffffff; box-shadow:0 1px 2px rgba(17,18,20,0.04);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.6 0.13 65);">Still to confirm</span>
+          <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px;"><li style="display:flex; align-items:flex-start; gap:10px; font-size:15.5px; line-height:1.5; color:#3f4247;"><span aria-hidden="true" style="flex:none; margin-top:2px; font-weight:700; color:oklch(0.6 0.13 65);">?</span><span>The exact operator names in the If/Else panel</span></li><li style="display:flex; align-items:flex-start; gap:10px; font-size:15.5px; line-height:1.5; color:#3f4247;"><span aria-hidden="true" style="flex:none; margin-top:2px; font-weight:700; color:oklch(0.6 0.13 65);">?</span><span>Whether nodes show ID tags on the canvas</span></li><li style="display:flex; align-items:flex-start; gap:10px; font-size:15.5px; line-height:1.5; color:#3f4247;"><span aria-hidden="true" style="flex:none; margin-top:2px; font-weight:700; color:oklch(0.6 0.13 65);">?</span><span>Whether StackAI can read a Slack channel’s members for “Who gets it”</span></li></ul>
+        </div>
+      </article>
+    </div>
+    <p data-a="rv" style="margin:0; padding:16px 20px; border-radius:16px; background:oklch(0.97 0.012 290); border:1px solid oklch(0.9 0.03 290); font-size:15.5px; line-height:1.5; color:#2b2540; text-wrap:pretty;"><strong style="font-weight:600;">Not tested with users yet.</strong> The click counts come from the prototype. Whether approvers actually decide differently after an update is the first thing I’d test.</p>
+  </div>
+</section>
+
+<section id="oversight" data-sec="1" data-screen-label="Human Oversight" style="background:#f1f2f4; padding:clamp(80px, 9vw, 136px) clamp(20px, 4vw, 64px);">
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(36px, 4vw, 56px);">
+    <div data-a="rv" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 48px;">
+      <div style="display:flex; flex-direction:column; gap:16px;"><span style="display:inline-flex; align-items:center; align-self:flex-start; gap:8px; height:28px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; background:#ffffff; border:1px solid rgba(17,18,20,0.08); box-shadow:0 1px 2px rgba(17,18,20,0.04); color:#4a4d53;"><span style="font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">07</span>Human Oversight</span><h2 style="margin:0; font-weight:500; font-size:clamp(30px, 2.8vw, 44px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance; max-width:16ch;">Where a person decides</h2></div>
+      <p style="margin:0; max-width:40ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The AI writes the update. People decide what it says, who gets it and every refund it sends their way.</p>
+    </div>
+    <ul data-a="rv" data-stagger="1" style="margin:0; padding:clamp(8px, 1.4vw, 16px) clamp(24px, 3vw, 40px); list-style:none; border-radius:26px; background:#ffffff; border:1px solid #e3e4e8;">
+        <li style="display:flex; flex-wrap:wrap; align-items:baseline; gap:8px clamp(16px, 2vw, 32px); padding:18px 0; border-bottom:1px solid #ececef;">
+          <span style="flex:1 1 200px; min-width:0; font-size:17px; font-weight:600; letter-spacing:-0.02em;">What the update says</span>
+          <span style="flex:0 0 150px; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Builder</span>
+          <span style="flex:2 1 300px; min-width:0; font-size:15.5px; line-height:1.5; color:#5c5f63; text-wrap:pretty;">StackAI drafts it. Nothing reaches approvers until the builder edits and publishes it.</span>
+        </li>
+        <li style="display:flex; flex-wrap:wrap; align-items:baseline; gap:8px clamp(16px, 2vw, 32px); padding:18px 0; border-bottom:1px solid #ececef;">
+          <span style="flex:1 1 200px; min-width:0; font-size:17px; font-weight:600; letter-spacing:-0.02em;">Who gets it</span>
+          <span style="flex:0 0 150px; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Builder</span>
+          <span style="flex:2 1 300px; min-width:0; font-size:15.5px; line-height:1.5; color:#5c5f63; text-wrap:pretty;">Pulled from the approval channel, confirmed once and saved.</span>
+        </li>
+        <li style="display:flex; flex-wrap:wrap; align-items:baseline; gap:8px clamp(16px, 2vw, 32px); padding:18px 0; border-bottom:1px solid #ececef;">
+          <span style="flex:1 1 200px; min-width:0; font-size:17px; font-weight:600; letter-spacing:-0.02em;">Every refund that reaches a person</span>
+          <span style="flex:0 0 150px; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Approver</span>
+          <span style="flex:2 1 300px; min-width:0; font-size:15.5px; line-height:1.5; color:#5c5f63; text-wrap:pretty;">Over $100, or a repeat this month. Approve or Disapprove in Slack.</span>
+        </li>
+        <li style="display:flex; flex-wrap:wrap; align-items:baseline; gap:8px clamp(16px, 2vw, 32px); padding:18px 0; border-bottom:1px solid #ececef;">
+          <span style="flex:1 1 200px; min-width:0; font-size:17px; font-weight:600; letter-spacing:-0.02em;">Practice cases</span>
+          <span style="flex:0 0 150px; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Approver</span>
+          <span style="flex:2 1 300px; min-width:0; font-size:15.5px; line-height:1.5; color:#5c5f63; text-wrap:pretty;">Optional and unscored. They never block Got it.</span>
+        </li>
+        <li style="display:flex; flex-wrap:wrap; align-items:baseline; gap:8px clamp(16px, 2vw, 32px); padding:18px 0; ">
+          <span style="flex:1 1 200px; min-width:0; font-size:17px; font-weight:600; letter-spacing:-0.02em;">Approvers who haven’t caught up</span>
+          <span style="flex:0 0 150px; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Builder</span>
+          <span style="flex:2 1 300px; min-width:0; font-size:15.5px; line-height:1.5; color:#5c5f63; text-wrap:pretty;">Shown by name. The request still carries the new check, so it can be judged either way.</span>
+        </li>
+    </ul>
+  </div>
+</section>
+
+<section id="next" data-sec="1" data-screen-label="What I'd Do Next" style="background:#fafaf8; padding:clamp(80px, 9vw, 136px) clamp(20px, 4vw, 64px);">
+  <div style="max-width:1280px; margin:0 auto; display:flex; flex-wrap:wrap; gap:36px clamp(32px, 6vw, 112px);">
+    <div data-a="rv" style="flex:1 1 260px; align-self:flex-start; display:flex; flex-direction:column; gap:16px;"><span style="display:inline-flex; align-items:center; align-self:flex-start; gap:8px; height:28px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; background:#ffffff; border:1px solid rgba(17,18,20,0.08); box-shadow:0 1px 2px rgba(17,18,20,0.04); color:#4a4d53;"><span style="font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">08</span>Next Steps</span><h2 style="margin:0; font-weight:500; font-size:clamp(30px, 2.8vw, 44px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">What I’d do next</h2></div>
+    <ol style="flex:2.4 1 560px; min-width:0; margin:0; padding:clamp(24px, 3vw, 40px); list-style:none; display:flex; flex-direction:column; border-radius:26px; background:#ffffff; border:1px solid #e3e4e8;">
+      <li data-a="rv" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="position:relative; display:grid; grid-template-columns:44px minmax(0, 1fr); gap:0 clamp(18px, 2.4vw, 32px);">
+        <div aria-hidden="true" style="position:relative; display:flex; justify-content:center;">
+          <span data-step="1" style="position:relative; z-index:1; display:grid; place-items:center; width:44px; height:44px; border-radius:999px; transform:scale(calc(1 + var(--h, 0) * 0.08)); box-shadow:0 0 0 calc(var(--h, 0) * 6px) oklch(0.55 0.17 290 / 0.18); transition:transform 450ms cubic-bezier(.2,.7,.2,1), box-shadow 450ms cubic-bezier(.2,.7,.2,1); background:#111214; color:#ffffff; border:1px solid #111214; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;">01</span>
+          <span data-grow="200" style="position:absolute; top:52px; bottom:-8px; left:50%; width:2px; margin-left:-1px; transform-origin:top; background:repeating-linear-gradient(180deg, #c9cbd1 0 6px, transparent 6px 12px);"></span><span data-fillv="1" style="position:absolute; top:52px; bottom:-8px; left:50%; width:2px; margin-left:-1px; border-radius:2px; transform-origin:top; transform:scaleY(var(--fv, 0)); background:oklch(0.55 0.17 290);"></span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; padding:6px 0 clamp(32px, 3.6vw, 48px); transform:translateX(calc(var(--h, 0) * 6px)); transition:transform 500ms cubic-bezier(.2,.7,.2,1);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Test with people</span>
+          <p style="margin:0; max-width:52ch; font-size:clamp(18px, 1.5vw, 21px); line-height:1.45; font-weight:500; letter-spacing:-0.015em; color:#111214; text-wrap:pretty;">Five builders and five approvers. Can a builder brief approvers without help, and can an approver say what changed after reading the update?</p>
+        </div>
+      </li>
+      <li data-a="rv" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="position:relative; display:grid; grid-template-columns:44px minmax(0, 1fr); gap:0 clamp(18px, 2.4vw, 32px);">
+        <div aria-hidden="true" style="position:relative; display:flex; justify-content:center;">
+          <span data-step="1" style="position:relative; z-index:1; display:grid; place-items:center; width:44px; height:44px; border-radius:999px; transform:scale(calc(1 + var(--h, 0) * 0.08)); box-shadow:0 0 0 calc(var(--h, 0) * 6px) oklch(0.55 0.17 290 / 0.18); transition:transform 450ms cubic-bezier(.2,.7,.2,1), box-shadow 450ms cubic-bezier(.2,.7,.2,1); background:#111214; color:#ffffff; border:1px solid #111214; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;">02</span>
+          <span data-grow="400" style="position:absolute; top:52px; bottom:-8px; left:50%; width:2px; margin-left:-1px; transform-origin:top; background:repeating-linear-gradient(180deg, #c9cbd1 0 6px, transparent 6px 12px);"></span><span data-fillv="1" style="position:absolute; top:52px; bottom:-8px; left:50%; width:2px; margin-left:-1px; border-radius:2px; transform-origin:top; transform:scaleY(var(--fv, 0)); background:oklch(0.55 0.17 290);"></span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; padding:6px 0 clamp(32px, 3.6vw, 48px); transform:translateX(calc(var(--h, 0) * 6px)); transition:transform 500ms cubic-bezier(.2,.7,.2,1);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.47 0.15 290);">More kinds of change</span>
+          <p style="margin:0; max-width:52ch; font-size:clamp(18px, 1.5vw, 21px); line-height:1.45; font-weight:500; letter-spacing:-0.015em; color:#111214; text-wrap:pretty;">Thresholds, prompts and new tools. Decide which changes need an update and which don’t, so approvers aren’t flooded.</p>
+        </div>
+      </li>
+      <li data-a="rv" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="position:relative; display:grid; grid-template-columns:44px minmax(0, 1fr); gap:0 clamp(18px, 2.4vw, 32px);">
+        <div aria-hidden="true" style="position:relative; display:flex; justify-content:center;">
+          <span data-step="1" style="position:relative; z-index:1; display:grid; place-items:center; width:44px; height:44px; border-radius:999px; transform:scale(calc(1 + var(--h, 0) * 0.08)); box-shadow:0 0 0 calc(var(--h, 0) * 6px) oklch(0.55 0.17 290 / 0.18); transition:transform 450ms cubic-bezier(.2,.7,.2,1), box-shadow 450ms cubic-bezier(.2,.7,.2,1); background:#111214; color:#ffffff; border:1px solid #111214; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;">03</span>
+          
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; padding:6px 0 0; transform:translateX(calc(var(--h, 0) * 6px)); transition:transform 500ms cubic-bezier(.2,.7,.2,1);">
+          <span style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.47 0.15 290);">Measure in the product</span>
+          <p style="margin:0; max-width:52ch; font-size:clamp(18px, 1.5vw, 21px); line-height:1.45; font-weight:500; letter-spacing:-0.015em; color:#111214; text-wrap:pretty;">Track reversed approvals and time to decide before and after a change, and how long approvers take to catch up.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="cta" data-screen-label="CTA" style="position:relative; overflow:hidden; isolation:isolate; background:#0a0a0a; color:#ffffff; padding:clamp(104px, 12vw, 184px) clamp(20px, 4vw, 64px);">
+  {{ darkAmbient }}
+  <div aria-hidden="true" style="position:absolute; inset:0; z-index:-1; background:radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1.3px) 0 0 / 22px 22px; -webkit-mask-image:radial-gradient(55% 60% at 50% 50%, #000, transparent 78%); mask-image:radial-gradient(55% 60% at 50% 50%, #000, transparent 78%); pointer-events:none;"></div>
+  <div aria-hidden="true" style="position:absolute; left:50%; top:58%; z-index:-1; width:min(900px, 90vw); height:min(520px, 60vw); transform:translate(-50%, -50%); border-radius:50%; background:radial-gradient(closest-side, oklch(0.52 0.22 285 / 0.55), oklch(0.42 0.18 265 / 0.25) 60%, transparent 100%); filter:blur(60px); pointer-events:none;"></div>
+  <div aria-hidden="true" style="position:absolute; left:0; right:0; bottom:0; height:45%; z-index:-1; background:linear-gradient(180deg, rgba(10,10,10,0), #0a0a0a 92%); pointer-events:none;"></div>
+  <div style="max-width:1440px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:clamp(28px, 3vw, 40px); text-align:center;">
+    <span data-a="rv" style="display:inline-flex; align-items:center; height:26px; padding:0 12px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); color:rgba(255,255,255,0.86);">Go Deeper</span>
+    <h2 style="margin:0; max-width:13ch; overflow:hidden; padding:0.04em 0 0.18em; margin-bottom:-0.12em; font-weight:500; font-size:clamp(44px, 6.4vw, 104px); line-height:0.98; letter-spacing:-0.05em; text-wrap:balance;"><span data-a="rise" style="display:inline-block;">See it in action</span></h2>
+    <p data-a="rv" style="margin:0; max-width:44ch; font-size:clamp(16px, 1.35vw, 20px); line-height:1.5; color:rgba(255,255,255,0.74); text-wrap:pretty;">Click through the whole change, from Maya’s new rule to Sam’s next refund, in about a minute.</p>
+    <div data-a="rv" data-m="ctas" style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:4px;">
+      <a href="{{ demoUrl }}" target="_blank" rel="noopener" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:inline-flex; align-items:center; gap:10px; height:56px; padding:0 28px; border-radius:999px; background:#ffffff; color:#111214; font-size:16px; font-weight:600; transform:translateY(calc(var(--h, 0) * -2px)); box-shadow:0 0 0 1px rgba(255,255,255,0.4), 0 10px 40px -8px oklch(0.6 0.22 285 / 0.7), 0 calc(var(--h, 0) * 18px) calc(var(--h, 0) * 50px) -10px oklch(0.62 0.22 285 / 0.85); transition:transform 400ms cubic-bezier(.2,.7,.2,1), box-shadow 400ms cubic-bezier(.2,.7,.2,1), background 200ms ease;" style-hover="background:#f1efff; color:#111214;" style-focus="outline:none;">Try the prototype <span aria-hidden="true" style="display:inline-block; transform:translate(calc(var(--h, 0) * 2px), calc(var(--h, 0) * -2px)); transition:transform 400ms cubic-bezier(.2,.7,.2,1);">↗</span></a>
+      <sc-if value="{{ hasGithub }}" hint-placeholder-val="{{ false }}">
+        <a href="{{ githubUrl }}" target="_blank" rel="noopener" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:inline-flex; align-items:center; gap:10px; height:56px; box-sizing:border-box; padding:0 28px; border-radius:999px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.4); box-shadow:inset 0 1px 0 rgba(255,255,255,0.18); backdrop-filter:blur(14px) saturate(160%); -webkit-backdrop-filter:blur(14px) saturate(160%); font-size:16px; font-weight:600; color:#ffffff; transform:translateY(calc(var(--h, 0) * -2px)); transition:transform 400ms cubic-bezier(.2,.7,.2,1), background 200ms ease, color 200ms ease, border-color 200ms ease;" style-hover="background:#ffffff; border-color:#ffffff; color:#111214;" style-focus="outline:none;">View the code <span aria-hidden="true" style="display:inline-block; transform:translateX(calc(var(--h, 0) * 4px)); transition:transform 400ms cubic-bezier(.2,.7,.2,1);">→</span></a>
+      </sc-if>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer data-screen-label="Footer" style="position:relative; z-index:1; margin-top:-2px; overflow:hidden; background:#0a0a0a; color:#ffffff; padding:clamp(24px, 3vw, 40px) clamp(24px, 6vw, 112px) 0;">
+  <div style="max-width:1440px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:28px 64px;">
+    <nav aria-label="Site" style="display:flex; flex-wrap:wrap; gap:0 clamp(24px, 3vw, 40px);">
+      <a href="/#work" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:inline-flex; align-items:center; min-height:44px; font-size:15px; font-weight:500; color:#ffffff;" style-hover="color:#ffffff;" style-focus="outline:none;"><span style="position:relative;">Work<span style="position:absolute; left:0; right:0; bottom:-3px; height:1px; background:currentColor; transform:scaleX(var(--h, 0)); transform-origin:left; transition:transform 450ms cubic-bezier(.2,.7,.2,1);"></span></span></a>
+      <a href="/#how-i-build" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:inline-flex; align-items:center; min-height:44px; font-size:15px; font-weight:500; color:#ffffff;" style-hover="color:#ffffff;" style-focus="outline:none;"><span style="position:relative;">How I Build<span style="position:absolute; left:0; right:0; bottom:-3px; height:1px; background:currentColor; transform:scaleX(var(--h, 0)); transform-origin:left; transition:transform 450ms cubic-bezier(.2,.7,.2,1);"></span></span></a>
+      <a href="/#what-i-build" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:inline-flex; align-items:center; min-height:44px; font-size:15px; font-weight:500; color:#ffffff;" style-hover="color:#ffffff;" style-focus="outline:none;"><span style="position:relative;">What I Build<span style="position:absolute; left:0; right:0; bottom:-3px; height:1px; background:currentColor; transform:scaleX(var(--h, 0)); transform-origin:left; transition:transform 450ms cubic-bezier(.2,.7,.2,1);"></span></span></a>
+      <a href="/#about" onMouseEnter="{{ hoverOn }}" onMouseLeave="{{ hoverOff }}" style="display:inline-flex; align-items:center; min-height:44px; font-size:15px; font-weight:500; color:#ffffff;" style-hover="color:#ffffff;" style-focus="outline:none;"><span style="position:relative;">About<span style="position:absolute; left:0; right:0; bottom:-3px; height:1px; background:currentColor; transform:scaleX(var(--h, 0)); transform-origin:left; transition:transform 450ms cubic-bezier(.2,.7,.2,1);"></span></span></a>
+    </nav>
+  </div>
+  <div aria-hidden="true" style="margin-top:clamp(80px, 11vw, 168px); margin-left:calc(-1 * clamp(24px, 6vw, 112px)); margin-right:calc(-1 * clamp(24px, 6vw, 112px)); height:clamp(70px, 12.5vw, 225px); overflow:hidden; display:flex; justify-content:flex-start; -webkit-mask-image:linear-gradient(180deg, #000 25%, transparent 100%); mask-image:linear-gradient(180deg, #000 25%, transparent 100%); pointer-events:none;">
+    {{ footTicker }}
+  </div>
+  <div style="max-width:1440px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 32px; padding:20px 0 clamp(24px, 3vw, 36px); font-size:13px; color:#a3a5ab;">
+    <span>© 2026 Dan Mota</span>
+    <span>Built with AI + human judgment in Florida ☀️</span>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;demoUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;/approver-playbook-demo/&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;githubUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;caseStudyUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;assets/case-studies/Tidey-Case-Study.pdf&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;autoplayClips&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  state = { active: '', wide: true, narrow: false, lb: null, step: 0, playing: false };
+  stepRef = React.createRef();
+  laneDefs = [
+    { name: 'Code', desc: 'Exact work: facts, records, rules', color: '#0f2a4a', tint: 'oklch(0.95 0.012 250)', ink: '#0f2a4a', row: 'oklch(0.978 0.006 250)', label: 'oklch(0.955 0.012 250)' },
+    { name: 'Jev', desc: 'Judgment calls, with probabilities', color: 'oklch(0.6 0.13 235)', tint: 'oklch(0.95 0.035 235)', ink: 'oklch(0.42 0.11 240)', row: 'oklch(0.982 0.012 235)', label: 'oklch(0.955 0.03 235)' },
+    { name: 'AI Model', desc: 'Writes for people', color: 'oklch(0.55 0.16 300)', tint: 'oklch(0.95 0.035 300)', ink: 'oklch(0.45 0.16 300)', row: 'oklch(0.982 0.012 300)', label: 'oklch(0.955 0.03 300)' },
+    { name: 'Person', desc: 'Has the final say', color: 'oklch(0.64 0.14 65)', tint: 'oklch(0.95 0.045 75)', ink: 'oklch(0.48 0.12 60)', row: 'oklch(0.985 0.015 75)', label: 'oklch(0.96 0.035 75)' },
+  ];
+  stepDefs = [
+    [0, 'Read the Alert', 'Plain code pulls the alert and works out the facts before any model sees it: how far from home, whether the device is new, how the amount compares with normal.', '55× the customer’s usual $65.34, 833 miles from home in San Diego, overnight, from a Windows laptop first seen that day.'],
+    [1, 'Choose the Checks', 'Some checks always run for each alert type. Jev decides whether each optional check is worth running, and runs it at 0.5 or higher.', 'Transfers always get transaction history, payee check and account changes. Jev adds devices and sign-ins (0.91), and skips past alerts (0.49) and the merchant check (0.31).'],
+    [0, 'Run the Checks', 'Read-only lookups into the bank’s records: transaction history, devices and sign-ins, account changes, past alerts, merchant and payee.', 'Password reset at 2:12, email changed at 2:16, payee added at 2:24, money sent at 2:30, 6 minutes after adding the payee. No earlier transfers to them.'],
+    [1, 'Answer the Decision Questions', 'Three questions with fixed options. Jev returns a probability for every option and can’t answer outside them, so there’s nothing to parse or repair.', 'Who most likely did this? Account takeover, 1.00. Anything out of character and unexplained? 0.87. Could it be a scam? 0.85.'],
+    [0, 'Apply the Rules', 'Plain-code rules turn the answers into an outcome. The lines are the same for every alert, so every call traces back to a number.', 'Fraud 1.00 ≥ 0.85, so it goes to the fraud queue with a recommendation.'],
+    [2, 'Write the Summary', 'An AI model writes the analyst a short summary and a next step, only for alerts a person will read.', '“Approve freezing online banking and holding the transfer. Check whether the password reset, email change, new device sign-in, and payee addition were authorized before releasing funds.”'],
+    [3, 'Approve or Decide', 'Tidey only recommends. An analyst approves any block or freeze, or makes the call on a judgment case.', 'The analyst approves the freeze. Until then, nothing happens to the account.'],
+  ];
+  goStep = (i, keepPlay) => { const n = this.stepDefs.length; const st = { step: ((i % n) + n) % n }; if (!keepPlay) { this.stopPlay(); st.playing = false; this.userStop = true; } this.setState(st); };
+  pickStep = (e) => this.goStep(+e.currentTarget.getAttribute('data-i') || 0);
+  prevStep = () => this.goStep(this.state.step - 1);
+  nextStep = () => this.goStep(this.state.step + 1);
+  stopPlay = () => { if (this.playT) { clearInterval(this.playT); this.playT = 0; } };
+  startPlay = () => { this.stopPlay(); this.playT = setInterval(() => this.goStep(this.state.step + 1, true), 3800); this.setState({ playing: true }); };
+  togglePlay = () => { if (this.state.playing) { this.userStop = true; this.stopPlay(); this.setState({ playing: false }); return; } this.userStop = false; this.startPlay(); };
+  lbCloseRef = React.createRef();
+  lbImgRef = React.createRef();
+  gallery = {
+    details: [
+      { src: 'assets/carevine/shot-redaction.png', title: 'Personal details removed', alt: 'A member message where the date of birth is replaced by a “Date of birth hidden” tag before the AI sees it.' },
+      { src: 'assets/carevine/shot-spanish.png', title: 'Spanish replies', alt: 'A member’s Spanish message beside a Spanish AI draft marked for a closer look.' },
+      { src: 'assets/carevine/shot-upset-trim.png', title: 'Upset members first', alt: 'The support queue with a repeat message tagged “Upset member”.' },
+      { src: 'assets/carevine/shot-send-to-nurse.png', title: 'Reps can overrule', alt: 'A dialog asking the rep what they noticed before sending a ticket to the nurse queue.' },
+      { src: 'assets/carevine/shot-decisions-log.png', title: 'Every decision logged', alt: 'An Airtable decisions log listing each approval, claim and crisis reply by person, role and time.' },
+      { src: 'assets/carevine/shot-backup-crisis-check.png', title: 'Backup crisis check', alt: 'A backup crisis check table: two self-harm test messages flagged as crisis and a figure of speech correctly marked not crisis, all passing.' },
+    ],
+  };
+  openLb = (e) => { const t = e.currentTarget; this.lbReturn = t; this.setState({ lb: { g: t.getAttribute('data-lb-group'), i: +t.getAttribute('data-lb-index') || 0 } }); };
+  lbClose = () => { this.setState({ lb: null }); };
+  lbStep = (d) => this.setState(s => { if (!s.lb) return null; const n = this.gallery[s.lb.g].length; return { lb: { g: s.lb.g, i: (s.lb.i + d + n) % n } }; });
+  lbPrev = (e) => { if (e) e.stopPropagation(); this.lbStep(-1); };
+  lbNext = (e) => { if (e) e.stopPropagation(); this.lbStep(1); };
+  lbBackdrop = (e) => { if (e.target === e.currentTarget) this.lbClose(); };
+  onKey = (e) => { if (!this.state.lb) return; if (e.key === 'Escape') { e.preventDefault(); this.lbClose(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); this.lbStep(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); this.lbStep(1); } };
+  rootRef = React.createRef();
+  secs = [['problem', 'Problem'], ['flow', 'Flow'], ['screens', 'Screens'], ['decisions', 'Decisions'], ['process', 'Process'], ['proof', 'Proof'], ['oversight', 'Oversight'], ['next', 'Next']];
+  hoverOn = (e) => e.currentTarget.style.setProperty('--h', '1');
+  hoverOff = (e) => e.currentTarget.style.setProperty('--h', '0');
+  imgErr = (e) => { e.currentTarget.style.display = 'none'; };
+  logoLoad = (e) => { const img = e.currentTarget, ph = img.previousElementSibling; img.style.display = 'block'; if (ph) ph.style.display = 'none'; };
+  playClip = (e) => { const v = e.currentTarget.parentElement.querySelector('video'); if (!v) return; if (v.paused) v.play().catch(() => {}); else v.pause(); };
+  stepClip = (e) => { const a = e.currentTarget.closest('article'), v = a && a.querySelector('video'); if (!v) return; if (this.clipLoad) this.clipLoad(v); const go = () => v.play().catch(() => {}); if (v.readyState >= 2) go(); else v.addEventListener('loadeddata', go, { once: true }); };
+  goTo = (id) => (e) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 92, behavior: this.reduce ? 'auto' : 'smooth' });
+  };
+  onScroll = () => { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.frame(); }); };
+  onResize = () => { const wide = window.innerWidth >= 1200, narrow = window.innerWidth < 760; if (wide !== this.state.wide || narrow !== this.state.narrow) this.setState({ wide, narrow }); this.onScroll(); };
+  frame() {
+    const root = this.rootRef.current; if (!root) return;
+    const vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
+    root.style.setProperty('--navOn', window.scrollY > 8 ? '1' : '0');
+    root.style.setProperty('--prog', (max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0).toFixed(4));
+    root.querySelectorAll('[data-wipe]').forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--wp', this.reduce ? '1' : Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.55))).toFixed(4)); });
+    if (!this.reduce) root.querySelectorAll('[data-scrub]').forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--s', Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.75))).toFixed(4)); });
+    let active = '';
+    root.querySelectorAll('[data-fillv]').forEach(el => { const r = el.parentElement.parentElement.getBoundingClientRect(); el.style.setProperty('--fv', this.reduce ? '1' : Math.max(0, Math.min(1, (vh * 0.62 - r.top) / Math.max(1, r.height))).toFixed(4)); });
+    root.querySelectorAll('[data-sec]').forEach(el => { if (el.getBoundingClientRect().top < Math.max(120, vh * 0.35)) active = el.id; });
+    if (active !== this.state.active) this.setState({ active });
+    this.checkClips();
+  }
+  initClips() {
+    const auto = (this.props.autoplayClips ?? true) && !this.reduce;
+    const syncBtn = (v, btn) => {
+      const playing = !v.paused, label = btn.getAttribute('data-label') || btn.getAttribute('aria-label').replace(/^(Play|Pause) clip: /, '');
+      btn.setAttribute('data-label', label);
+      btn.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' clip: ' + label);
+      btn.children[0].style.display = playing ? 'none' : 'block';
+      btn.children[1].style.display = playing ? 'block' : 'none';
+      Object.assign(btn.style, playing
+        ? { top: '12px', left: 'auto', right: '12px', bottom: 'auto', transform: 'none', width: '44px', height: '44px' }
+        : { top: '50%', left: '50%', right: 'auto', bottom: 'auto', transform: 'translate(-50%, -50%)', width: '64px', height: '64px' });
+    };
+    this.clipAuto = auto;
+    this.clipDone = new WeakSet();
+    this.clipLoad = (v) => {
+      if (this.clipDone.has(v)) return; this.clipDone.add(v);
+      const src = (v.getAttribute('data-clip-src') || '').trim(); if (!src) return;
+      const box = v.parentElement, ph = box.querySelector('[data-clip-ph]'), btn = box.querySelector('[data-clip-play]');
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.controls = false;
+      const shown = () => {
+        v.style.opacity = '1'; if (ph) ph.style.opacity = '0';
+        if (!auto && btn) { btn.style.display = 'grid'; syncBtn(v, btn); }
+        this.checkClips();
+      };
+      if (v.readyState >= 2 && v.currentSrc) shown(); else v.addEventListener('loadeddata', shown, { once: true });
+      if (btn) { v.addEventListener('play', () => syncBtn(v, btn)); v.addEventListener('pause', () => syncBtn(v, btn)); }
+      if (!v.currentSrc) { v.preload = auto ? 'auto' : 'metadata'; v.src = auto ? src : src + '#t=0.1'; }
+    };
+    this.checkClips();
+  }
+  checkClips() {
+    if (!this.clipLoad) return;
+    const vh = window.innerHeight;
+    document.querySelectorAll('video[data-clip-src]').forEach(v => {
+      const r = v.parentElement.getBoundingClientRect();
+      if (r.bottom > -600 && r.top < vh + 600) this.clipLoad(v);
+      if (!this.clipDone.has(v) || v.readyState < 2) return;
+      const vis = r.top < vh - r.height * 0.2 && r.bottom > r.height * 0.2;
+      if (vis && this.clipAuto) { if (v.paused) v.play().catch(() => {}); }
+      else if (!vis && !v.paused) v.pause();
+    });
+  }
+  componentDidUpdate(pp, ps) {
+    if (ps && ps.step !== this.state.step && this.stepRef.current && !this.reduce) this.stepRef.current.querySelectorAll('[data-sx]').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: i * 50, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+    this.checkClips();
+    const lbi = this.lbImgRef.current, lbIt = this.state.lb ? this.gallery[this.state.lb.g][this.state.lb.i] : null;
+    if (lbi && lbIt && lbIt.src && lbi.getAttribute('src') !== lbIt.src) lbi.setAttribute('src', lbIt.src);
+    const was = !!this._lbWas, is = !!this.state.lb;
+    this._lbWas = is;
+    if (is && !was) { document.documentElement.style.overflow = 'hidden'; setTimeout(() => { const b = this.lbCloseRef.current; if (b) b.focus(); }, 30); }
+    if (!is && was) { document.documentElement.style.overflow = ''; if (this.lbReturn && this.lbReturn.focus) this.lbReturn.focus(); }
+  }
+  countUp(el) {
+    const node = el.firstChild, raw = el.getAttribute('data-count') || '0', to = parseFloat(raw) || 0, dec = (raw.split('.')[1] || '').length, fmt = (v) => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+    if (!node || node.nodeType !== 3) return;
+    const t0 = performance.now(), dur = 1400;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); node.nodeValue = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
+    node.nodeValue = fmt(0);
+    requestAnimationFrame(step);
+  }
+  initReveal() {
+    if (this.reduce) return;
+    const ease = 'cubic-bezier(.2,.7,.2,1)';
+    const K = {
+      rv: { from: { opacity: 0, transform: 'translateY(28px)', filter: 'blur(6px)' }, prop: 'opacity', hidden: '0', dur: 1000 },
+      rise: { from: { transform: 'translateY(110%)' }, prop: 'transform', hidden: 'translateY(110%)', dur: 1100 },
+    };
+    const play = (el, delay) => {
+      const k = K[el.getAttribute('data-a')]; if (!k) return;
+      el.style[k.prop] = '';
+      const to = {}; Object.keys(k.from).forEach(p => { to[p] = p === 'opacity' ? 1 : p === 'filter' ? 'blur(0px)' : 'none'; });
+      el.animate([k.from, to], { duration: k.dur, delay, easing: ease, fill: 'backwards' });
+    };
+    const vh = window.innerHeight, owners = new Map();
+    let i = 0;
+    this.io = new IntersectionObserver(es => {
+      let n = 0;
+      es.forEach(en => { if (!en.isIntersecting) return; this.io.unobserve(en.target); (owners.get(en.target) || []).forEach(el => play(el, (n++) * 90)); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    const M = (el) => {
+      const kids = [...el.children];
+      if (el.hasAttribute('data-pop')) kids.forEach((c, j) => { c.style.opacity = ''; c.animate([{ opacity: 0, transform: 'scale(0.3)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 520, delay: 250 + j * 45, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'backwards' }); });
+      else if (el.hasAttribute('data-grow')) { el.style.transform = ''; const vert = el.style.transformOrigin === 'top'; el.animate([{ transform: vert ? 'scaleY(0)' : 'scaleX(0)' }, { transform: 'none' }], { duration: 1300, delay: 300 + (+el.getAttribute('data-grow') || 0), easing: ease, fill: 'backwards' }); }
+      else kids.forEach((c, j) => { c.style.opacity = ''; c.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 200 + j * 110, easing: ease, fill: 'backwards' }); });
+    };
+    this.mio = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; this.mio.unobserve(en.target); M(en.target); }), { threshold: 0.3 });
+    document.querySelectorAll('[data-pop], [data-grow], [data-stagger]').forEach(el => {
+      if (el.getBoundingClientRect().top < vh * 0.85) { M(el); return; }
+      if (el.hasAttribute('data-grow')) el.style.transform = el.style.transformOrigin === 'top' ? 'scaleY(0)' : 'scaleX(0)'; else [...el.children].forEach(c => { c.style.opacity = '0'; });
+      this.mio.observe(el);
+    });
+    document.querySelectorAll('[data-a]').forEach(el => {
+      const a = el.getAttribute('data-a'), k = K[a]; if (!k) return;
+      if (el.getBoundingClientRect().top < vh * 0.94) { play(el, 60 + (i++) * 100); return; }
+      el.style[k.prop] = k.hidden;
+      const t = a === 'rise' ? el.parentElement : el;
+      if (!owners.has(t)) { owners.set(t, []); this.io.observe(t); }
+      owners.get(t).push(el);
+    });
+  }
+  navKey = (e) => { if (e.key === 'Escape') this.navClose(); };
+  navToggle = () => { const o = !this.state.navOpen; document[o ? 'addEventListener' : 'removeEventListener']('keydown', this.navKey); this.setState({ navOpen: o }); };
+  navClose = () => { document.removeEventListener('keydown', this.navKey); if (this.state.navOpen) this.setState({ navOpen: false }); };
+  navTone = () => {
+    if (this._ntRaf) return;
+    this._ntRaf = requestAnimationFrame(() => {
+      this._ntRaf = 0;
+      const hd = document.querySelector('header'); if (!hd) return;
+      const stack = document.elementsFromPoint(window.innerWidth / 2, 40);
+      let lum = 1;
+      for (const el of stack) {
+        if (hd.contains(el)) continue;
+        const cs = getComputedStyle(el);
+        let m = cs.backgroundColor.match(/rgba?\(([^)]+)\)/), v = m && m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);
+        if (!(v && (v[3] === undefined || v[3] > 0.5)) && cs.backgroundImage.indexOf('gradient') > -1) { m = cs.backgroundImage.match(/rgba?\(([^)]+)\)/); v = m && m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); }
+        if (el.tagName === 'VIDEO' || el.tagName === 'IMG') { lum = 0.5; break; }
+        if (v && (v[3] === undefined || v[3] > 0.5)) { lum = (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) / 255; break; }
+      }
+      hd.style.setProperty('--nd', lum < 0.45 ? '1' : '0');
+    });
+  };
+  componentDidMount() {
+    window.addEventListener('scroll', this.navTone, { passive: true }); window.addEventListener('resize', this.navTone); this.navTone();
+    this.reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sc = this.stepRef.current && this.stepRef.current.parentElement;
+    if (sc && !this.reduce && typeof IntersectionObserver !== 'undefined') { this.sio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { if (!this.userStop && !this.playT) this.startPlay(); } else if (this.playT) { this.stopPlay(); this.setState({ playing: false }); } }), { threshold: 0.35 }); this.sio.observe(sc); }
+    this.onResize();
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('keydown', this.onKey);
+    this.frame();
+    this.initClips();
+    this.initReveal();
+    if (!this.reduce) { this.bio = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; this.bio.unobserve(en.target); const f = en.target.firstElementChild; f.style.transform = ''; f.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 1100, delay: 200, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }); }), { threshold: 0.5 }); document.querySelectorAll('[data-bar]').forEach(f => { f.style.transform = 'scaleX(0)'; this.bio.observe(f.parentElement); }); }
+    this.ambient();
+    [300, 1200].forEach(t => setTimeout(() => this.checkClips(), t));
+    this.cio = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; this.cio.unobserve(en.target); if (!this.reduce) setTimeout(() => this.countUp(en.target), 250); }), { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach(el => this.cio.observe(el));
+  }
+  ambient() {
+    if (this.reduce || this.ambOn) return; this.ambOn = true;
+    const inf = { iterations: Infinity, easing: 'ease-in-out' };
+    document.querySelectorAll('[data-pulse]').forEach((el, i) => el.animate([{ boxShadow: '0 0 0 0 oklch(0.55 0.13 245 / 0.45)' }, { boxShadow: '0 0 0 7px oklch(0.55 0.13 245 / 0)' }], { duration: 1800, delay: i * 300, iterations: Infinity, easing: 'ease-out' }));
+    document.querySelectorAll('[data-ring]').forEach(el => el.animate([{ boxShadow: '0 10px 20px -12px rgba(17,18,20,0.6), 0 0 0 0 rgba(17,18,20,0.25)' }, { boxShadow: '0 10px 20px -12px rgba(17,18,20,0.6), 0 0 0 10px rgba(17,18,20,0)' }], { duration: 2200, iterations: Infinity, easing: 'ease-out' }));
+    document.querySelectorAll('[data-nudge]').forEach(el => el.animate([{ transform: 'translateX(-3px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(-3px)' }], Object.assign({ duration: 1600 }, inf)));
+    document.querySelectorAll('[data-spin]').forEach(el => el.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 6000, iterations: Infinity, easing: 'linear' }));
+    document.querySelectorAll('[data-float]').forEach((el, i) => el.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-3px)' }, { transform: 'translateY(0)' }], Object.assign({ duration: 3200, delay: i * 400 }, inf)));
+    document.querySelectorAll('[data-glow]').forEach((el, i) => { const c = el.getAttribute('data-glow'); el.animate([{ boxShadow: '0 0 0 0 color-mix(in oklab, ' + c + ' 55%, transparent)' }, { boxShadow: '0 0 0 8px color-mix(in oklab, ' + c + ' 0%, transparent)' }], { duration: 1800, delay: i * 450, iterations: Infinity, easing: 'ease-out' }); });
+    document.querySelectorAll('[data-gate]').forEach(el => el.animate([{ boxShadow: '0 0 0 0 oklch(0.55 0.19 25 / 0.55)' }, { boxShadow: '0 0 0 5px oklch(0.55 0.19 25 / 0)' }], { duration: 1600, iterations: Infinity, easing: 'ease-out' }));
+  }
+  componentWillUnmount() {
+    this.stopPlay(); if (this.sio) this.sio.disconnect();
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('keydown', this.onKey);
+    document.documentElement.style.overflow = '';
+    [this.io, this.cio, this.mio, this.bio].forEach(o => o && o.disconnect());
+    document.querySelectorAll('video[data-clip-src]').forEach(v => v.pause());
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+  orb(style) {
+    return React.createElement('div', { style: Object.assign({ position: 'absolute', borderRadius: '50%', filter: 'blur(48px)', pointerEvents: 'none', animation: this.reduce ? 'none' : 'ambDrift 28s ease-in-out infinite', willChange: 'transform' }, style) });
+  }
+  goBack = (e) => { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (err) {} };
+  renderVals() {
+    const h = React.createElement;
+    const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const gh = (this.props.githubUrl ?? '').trim();
+    const box = (kids) => h('div', { 'aria-hidden': true, style: { position: 'absolute', inset: 0, zIndex: -2, overflow: 'hidden', pointerEvents: 'none' } }, kids);
+    return {
+      goBack: this.goBack,
+      ...(() => { const a = this.state.step, cur = this.stepDefs[a], ln = this.laneDefs[cur[0]]; return {
+        lanes: this.laneDefs.map((l, i) => ({ name: l.name, desc: l.desc, color: l.color, border: i ? '1px solid #e6e9ee' : 'none', rowBg: i === cur[0] ? l.row : '#ffffff', labelBg: i === cur[0] ? l.label : '#fbfcfd' })),
+        steps: this.stepDefs.map((d, i) => { const l = this.laneDefs[d[0]], on = i === a; return { i, n: i + 1, label: d[1], aria: 'Step ' + (i + 1) + ': ' + d[1] + ' (' + l.name + ')', pressed: on ? 'true' : 'false', x: (6 + i * 88 / 6).toFixed(3) + '%', ll: i === 0 ? '0' : i === 6 ? 'auto' : '50%', lr: i === 6 ? '0' : 'auto', lt: i === 0 || i === 6 ? 'none' : 'translateX(-50%)', ta: i === 0 ? 'left' : i === 6 ? 'right' : 'center', y: ((d[0] + 0.5) / 4 * 100) + '%', color: l.color, bg: on ? l.color : '#ffffff', fg: on ? '#ffffff' : l.color, ring: on ? '0 0 0 6px ' + l.tint + ', 0 8px 18px -8px rgba(15,42,74,0.45)' : 'none', scale: on ? 1.08 : 1, fw: on ? 600 : 500 }; }),
+        pathDone: this.stepDefs.slice(0, a + 1).map((d, i) => (42 + i * 616 / 6).toFixed(2) + ',' + (d[0] * 100 + 50)).join(' '),
+        stepNum: a + 1, stepTitle: cur[1], stepDesc: cur[2], stepExample: cur[3], stepLane: ln.name, stepColor: ln.color, stepTint: ln.tint, stepInk: ln.ink,
+        pickStep: this.pickStep, prevStep: this.prevStep, nextStep: this.nextStep, togglePlay: this.togglePlay, stepRef: this.stepRef,
+        playing: !!this.state.playing, notPlaying: !this.state.playing, playLabel: this.state.playing ? 'Pause' : 'Play', playPressed: this.state.playing ? 'true' : 'false', wideLanes: !this.state.narrow,
+      }; })(),
+      navWide: !this.state.narrow, navMob: !(!this.state.narrow), navOpen: !!this.state.navOpen, navToggle: this.navToggle, navClose: this.navClose,
+      navO: this.state.navOpen ? 1 : 0, navY: this.state.navOpen ? 'translateY(0)' : 'translateY(-8px)', navPe: this.state.navOpen ? 'auto' : 'none',
+      navL1: this.state.navOpen ? 'rotate(45deg)' : 'translateY(-3.5px)', navL2: this.state.navOpen ? 'rotate(-45deg)' : 'translateY(3.5px)',
+      navW: this.state.navOpen ? '440px' : '300px', navR: this.state.navOpen ? '26px' : '28px', navRows: this.state.navOpen ? '1fr' : '0fr', navLabel: this.state.navOpen ? 'Close' : 'Menu', navLY: this.state.navOpen ? 'translateY(0)' : 'translateY(-10px)',
+      rootRef: this.rootRef,
+      wide: this.state.wide,
+      runsCols: this.state.narrow ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) auto minmax(0, 1fr)',
+      runsArrowRot: this.state.narrow ? '90deg' : '0deg',
+      hoverOn: this.hoverOn,
+      hoverOff: this.hoverOff,
+      imgErr: this.imgErr,
+      logoLoad: this.logoLoad,
+      playClip: this.playClip,
+      stepClip: this.stepClip,
+      navItems: this.secs.map(([id, label], i) => ({
+        href: '#' + id, label, num: '0' + (i + 1), onClick: this.goTo(id),
+        on: this.state.active === id ? 1 : 0,
+        current: this.state.active === id ? 'location' : undefined,
+        color: this.state.active === id ? '#111214' : '#4a4d53',
+        numColor: this.state.active === id ? 'oklch(0.42 0.09 155)' : '#6b6e74',
+      })),
+      ...(() => { const lb = this.state.lb, it = lb ? this.gallery[lb.g][lb.i] : null, n = lb ? this.gallery[lb.g].length : 0; return {
+        lbOpen: !!lb, lbSrc: it ? it.src : '', lbAlt: it ? it.alt : '', lbTitle: it ? it.title : '', lbFile: it ? (it.file || '') : '',
+        lbHasSrc: !!(it && it.src), lbNoSrc: !!(it && !it.src), lbCount: lb ? (lb.i + 1) + ' / ' + n : '',
+        openLb: this.openLb, lbClose: this.lbClose, lbPrev: this.lbPrev, lbNext: this.lbNext, lbBackdrop: this.lbBackdrop, lbCloseRef: this.lbCloseRef, lbImgRef: this.lbImgRef,
+      }; })(),
+      demoUrl: (this.props.demoUrl ?? '').trim() || '/approver-playbook-demo/',
+      githubUrl: gh,
+      githubHref: gh || 'https://github.com/',
+      hasGithub: !!gh,
+      prevUrl: (this.props.prevUrl ?? '').trim() || '/#work',
+      researchUrl: (this.props.researchUrl ?? '').trim() || '/carevine-research',
+      caseStudyUrl: (this.props.caseStudyUrl ?? '').trim() || 'assets/case-studies/Tidey-Case-Study.pdf',
+      kitUrl: (this.props.kitUrl ?? '').trim() || 'assets/case-studies/Carevine-Triage-Tool-Enablement-Kit.pdf',
+      darkAmbient: box([
+        h('div', { key: 'a' }, this.orb({ width: '56vw', height: '56vw', right: '-18vw', top: '-20vw', background: 'radial-gradient(closest-side, oklch(0.5 0.2 275 / 0.42), transparent)' })),
+        h('div', { key: 'b' }, this.orb({ width: '40vw', height: '40vw', left: '-14vw', bottom: '-18vw', background: 'radial-gradient(closest-side, oklch(0.5 0.14 245 / 0.32), transparent)', animationDuration: '36s', animationDirection: 'reverse' })),
+      ]),
+      footTicker: h('div', { style: { display: 'flex', width: 'max-content', flex: 'none', fontWeight: 600, fontSize: 'clamp(72px, 15.5vw, 280px)', lineHeight: 0.9, letterSpacing: '-0.055em', whiteSpace: 'nowrap', color: '#ffffff', animation: reduce ? 'none' : 'footTick 48s linear infinite', willChange: 'transform' } },
+        [0, 1, 2, 3, 4, 5].map(k => h('span', { key: k, style: { paddingRight: '0.32em' } }, 'Dan Mota.')))
+    };
+  }
+}
+</script>
+</body>
+</html>
