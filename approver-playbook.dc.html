@@ -254,63 +254,93 @@ a:hover{color:inherit}
     </div>
     <div style="display:flex; flex-direction:column; gap:clamp(72px, 8vw, 128px);">
     <article data-a="rv" style="display:flex; flex-wrap:wrap; flex-direction:row; align-items:center; gap:clamp(28px, 4vw, 72px);">
-      <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px;">
+      <div onClick="{{ stepClip }}" style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px; cursor:pointer;">
         <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">01</span>
         <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">Flag it where the change happens</h3>
         <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The approval node that now gets new requests is marked “Update needed”. Maya doesn’t have to remember who to tell.</p>
       </div>
       <div style="flex:1.8 1 480px; min-width:0;">
-        <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-flag.jpg" alt="The builder canvas: the Send and Wait for Response node tagged Update needed, with a yellow card in the side panel." loading="lazy" style="display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+        <div><div style="border-radius:16px; overflow:hidden;">
+          <div style="position:relative; aspect-ratio:16/9;">
+            <video data-clip-src="assets/approver-playbook/ap-clip-1-flag.mp4" poster="assets/approver-playbook/ap-clip-1-flag-poster.jpg" aria-label="The builder canvas: the Send and Wait for Response node is marked Update needed, and Maya opens the drafted update from the side panel." muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" style="position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain;"></video>
+            <button type="button" data-clip-play="1" onClick="{{ playClip }}" aria-label="Play clip: Flag it where the change happens" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:64px; height:64px; display:none; place-items:center; padding:0; border:0; border-radius:999px; background:rgba(17,18,20,0.86); color:#ffffff; cursor:pointer; box-shadow:0 10px 24px -10px rgba(17,18,20,0.5);" style-focus="outline:none;"><svg viewBox="0 0 16 16" aria-hidden="true" style="display:block; width:18px; height:18px; margin-left:2px;"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" style="display:none; width:14px; height:14px;"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"></path></svg></button>
+          </div>
+        </div></div>
       </div>
     </article>
     <article data-a="rv" style="display:flex; flex-wrap:wrap; flex-direction:row-reverse; align-items:center; gap:clamp(28px, 4vw, 72px);">
-      <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px;">
+      <div onClick="{{ stepClip }}" style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px; cursor:pointer;">
         <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">02</span>
         <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">Review before it goes out</h3>
         <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">StackAI’s draft opens in the node’s panel, like every other StackAI setting. Who gets it is pulled from the channel and saved.</p>
       </div>
       <div style="flex:1.8 1 480px; min-width:0;">
-        <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-review.jpg" alt="The Approver update panel with What changed, What to check and Why drafted by StackAI, three approvers checked and a Publish and notify 3 approvers button." loading="lazy" style="display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+        <div><div style="border-radius:16px; overflow:hidden;">
+          <div style="position:relative; aspect-ratio:16/9;">
+            <video data-clip-src="assets/approver-playbook/ap-clip-2-review.mp4" poster="assets/approver-playbook/ap-clip-2-review-poster.jpg" aria-label="Maya reads the drafted update, checks who gets it, and publishes it to 3 approvers." muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" style="position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain;"></video>
+            <button type="button" data-clip-play="1" onClick="{{ playClip }}" aria-label="Play clip: Review before it goes out" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:64px; height:64px; display:none; place-items:center; padding:0; border:0; border-radius:999px; background:rgba(17,18,20,0.86); color:#ffffff; cursor:pointer; box-shadow:0 10px 24px -10px rgba(17,18,20,0.5);" style-focus="outline:none;"><svg viewBox="0 0 16 16" aria-hidden="true" style="display:block; width:18px; height:18px; margin-left:2px;"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" style="display:none; width:14px; height:14px;"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"></path></svg></button>
+          </div>
+        </div></div>
       </div>
     </article>
     <article data-a="rv" style="display:flex; flex-wrap:wrap; flex-direction:row; align-items:center; gap:clamp(28px, 4vw, 72px);">
-      <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px;">
+      <div onClick="{{ stepClip }}" style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px; cursor:pointer;">
         <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">03</span>
         <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">A heads-up in Slack</h3>
         <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">Approvers already work in Slack, so the update starts there. One message, one button.</p>
       </div>
       <div style="flex:1.8 1 480px; min-width:0;">
-        <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-heads-up.jpg" alt="A Slack direct message from the StackAI app: The Refund agent has 1 new rule, with a See what’s new button." loading="lazy" style="display:block; width:100%; aspect-ratio:1238/496; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+        <div><div style="border-radius:16px; overflow:hidden;">
+          <div style="position:relative; aspect-ratio:16/9;">
+            <video data-clip-src="assets/approver-playbook/ap-clip-3-heads-up.mp4" poster="assets/approver-playbook/ap-clip-3-heads-up-poster.jpg" aria-label="Sam gets a Slack message from the StackAI app saying the Refund agent has 1 new rule, and opens the playbook." muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" style="position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain;"></video>
+            <button type="button" data-clip-play="1" onClick="{{ playClip }}" aria-label="Play clip: A heads-up in Slack" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:64px; height:64px; display:none; place-items:center; padding:0; border:0; border-radius:999px; background:rgba(17,18,20,0.86); color:#ffffff; cursor:pointer; box-shadow:0 10px 24px -10px rgba(17,18,20,0.5);" style-focus="outline:none;"><svg viewBox="0 0 16 16" aria-hidden="true" style="display:block; width:18px; height:18px; margin-left:2px;"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" style="display:none; width:14px; height:14px;"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"></path></svg></button>
+          </div>
+        </div></div>
       </div>
     </article>
     <article data-a="rv" style="display:flex; flex-wrap:wrap; flex-direction:row-reverse; align-items:center; gap:clamp(28px, 4vw, 72px);">
-      <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px;">
+      <div onClick="{{ stepClip }}" style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px; cursor:pointer;">
         <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">04</span>
         <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">What’s new, first</h3>
-        <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The playbook leads with the change and what to check. The rest of the agent’s rules, past cases and a practice case sit below.</p>
+        <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The playbook leads with the change and what to check. A practice case is there for anyone who wants it.</p>
       </div>
       <div style="flex:1.8 1 480px; min-width:0;">
-        <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-playbook.jpg" alt="The approver playbook for the Refund agent, opening on What’s new with Got it and Try a practice case buttons, and the two reasons a refund comes to an approver." loading="lazy" style="display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+        <div><div style="border-radius:16px; overflow:hidden;">
+          <div style="position:relative; aspect-ratio:16/9;">
+            <video data-clip-src="assets/approver-playbook/ap-clip-4-playbook.mp4" poster="assets/approver-playbook/ap-clip-4-playbook-poster.jpg" aria-label="Sam reads What’s new in the playbook, tries a practice case and denies a repeat refund, the right call." muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" style="position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain;"></video>
+            <button type="button" data-clip-play="1" onClick="{{ playClip }}" aria-label="Play clip: What’s new, first" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:64px; height:64px; display:none; place-items:center; padding:0; border:0; border-radius:999px; background:rgba(17,18,20,0.86); color:#ffffff; cursor:pointer; box-shadow:0 10px 24px -10px rgba(17,18,20,0.5);" style-focus="outline:none;"><svg viewBox="0 0 16 16" aria-hidden="true" style="display:block; width:18px; height:18px; margin-left:2px;"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" style="display:none; width:14px; height:14px;"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"></path></svg></button>
+          </div>
+        </div></div>
       </div>
     </article>
     <article data-a="rv" style="display:flex; flex-wrap:wrap; flex-direction:row; align-items:center; gap:clamp(28px, 4vw, 72px);">
-      <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px;">
+      <div onClick="{{ stepClip }}" style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px; cursor:pointer;">
         <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">05</span>
         <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">The builder sees who’s caught up</h3>
-        <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">When everyone has clicked Got it, Maya is told. If someone hasn’t, she knows who to nudge.</p>
+        <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">Sam clicks Got it. When all three have, Maya is told in Slack.</p>
       </div>
       <div style="flex:1.8 1 480px; min-width:0;">
-        <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-maya.jpg" alt="A Slack message to Maya from StackAI saying all 3 approvers are up to date." loading="lazy" style="display:block; width:100%; aspect-ratio:1238/496; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+        <div><div style="border-radius:16px; overflow:hidden;">
+          <div style="position:relative; aspect-ratio:16/9;">
+            <video data-clip-src="assets/approver-playbook/ap-clip-5-caught-up.mp4" poster="assets/approver-playbook/ap-clip-5-caught-up-poster.jpg" aria-label="Sam confirms the update, then Maya gets a Slack message saying all 3 approvers are up to date." muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" style="position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain;"></video>
+            <button type="button" data-clip-play="1" onClick="{{ playClip }}" aria-label="Play clip: The builder sees who’s caught up" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:64px; height:64px; display:none; place-items:center; padding:0; border:0; border-radius:999px; background:rgba(17,18,20,0.86); color:#ffffff; cursor:pointer; box-shadow:0 10px 24px -10px rgba(17,18,20,0.5);" style-focus="outline:none;"><svg viewBox="0 0 16 16" aria-hidden="true" style="display:block; width:18px; height:18px; margin-left:2px;"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" style="display:none; width:14px; height:14px;"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"></path></svg></button>
+          </div>
+        </div></div>
       </div>
     </article>
     <article data-a="rv" style="display:flex; flex-wrap:wrap; flex-direction:row-reverse; align-items:center; gap:clamp(28px, 4vw, 72px);">
-      <div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px;">
+      <div onClick="{{ stepClip }}" style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:14px; cursor:pointer;">
         <span style="font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:oklch(0.47 0.15 290);">06</span>
         <h3 style="margin:0; font-weight:500; font-size:clamp(28px, 2.6vw, 40px); line-height:1.02; letter-spacing:-0.035em; text-wrap:balance;">The request carries the context</h3>
         <p style="margin:0; max-width:36ch; font-size:17px; line-height:1.55; color:#5c5f63; text-wrap:pretty;">The next day’s request shows the customer’s refunds this month and repeats the new check, so Sam can decide in the message.</p>
       </div>
       <div style="flex:1.8 1 480px; min-width:0;">
-        <div style="box-sizing:border-box; padding:clamp(6px, 0.8vw, 10px); border-radius:20px; background:#ffffff; border:1px solid #e3e4e8; box-shadow:0 30px 60px -36px rgba(40,20,80,0.35), 0 1px 2px rgba(17,18,20,0.04);"><img src="assets/approver-playbook/ap-approval-done.jpg" alt="A Slack approval request in #refund-approvals: a $35 refund from Dana P. with 3 refunds this month, a New rule tag, disapproved by Sam with store credit offered." loading="lazy" style="display:block; width:100%; aspect-ratio:1238/806; object-fit:cover; object-position:50% 0; border-radius:12px; background:#f1f2f4;"></div>
+        <div><div style="border-radius:16px; overflow:hidden;">
+          <div style="position:relative; aspect-ratio:16/9;">
+            <video data-clip-src="assets/approver-playbook/ap-clip-6-approval.mp4" poster="assets/approver-playbook/ap-clip-6-approval-poster.jpg" aria-label="A $35 repeat refund arrives in #refund-approvals with 3 refunds this month and a New rule tag. Sam disapproves and store credit is offered." muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" style="position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain;"></video>
+            <button type="button" data-clip-play="1" onClick="{{ playClip }}" aria-label="Play clip: The request carries the context" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:64px; height:64px; display:none; place-items:center; padding:0; border:0; border-radius:999px; background:rgba(17,18,20,0.86); color:#ffffff; cursor:pointer; box-shadow:0 10px 24px -10px rgba(17,18,20,0.5);" style-focus="outline:none;"><svg viewBox="0 0 16 16" aria-hidden="true" style="display:block; width:18px; height:18px; margin-left:2px;"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg><svg viewBox="0 0 16 16" aria-hidden="true" style="display:none; width:14px; height:14px;"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"></path></svg></button>
+          </div>
+        </div></div>
       </div>
     </article>
     </div>
