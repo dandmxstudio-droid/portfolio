@@ -31,6 +31,10 @@
     {
       "source": "/approver-playbook",
       "destination": "/approver-playbook.dc.html"
+    },
+    {
+      "source": "/uwf",
+      "destination": "/uwf.dc.html"
     }
   ],
   "redirects": [
@@ -72,6 +76,11 @@
     {
       "source": "/approver-playbook.dc.html",
       "destination": "/approver-playbook",
+      "permanent": true
+    },
+    {
+      "source": "/uwf.dc.html",
+      "destination": "/uwf",
       "permanent": true
     }
   ]
